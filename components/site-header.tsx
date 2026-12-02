@@ -58,16 +58,6 @@ export function SiteHeader() {
         </div>
 
         <nav className="flex flex-wrap items-center justify-end gap-x-2.5 gap-y-1 sm:gap-x-6">
-          <Link href="/#work" className="link text-body">
-            Work
-          </Link>
-          <Link
-            href="/services"
-            transitionTypes={["nav-forward"]}
-            className="link text-body"
-          >
-            Services
-          </Link>
           {/* /art, /studies and /systems/ are separate apps on this domain: plain <a>, not <Link> */}
           <a href="/art" className="link text-body">
             Art

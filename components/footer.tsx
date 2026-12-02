@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useEffect } from "react";
-import Link from "next/link";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import type { SiteSettings } from "@/data/types";
 
@@ -41,16 +40,7 @@ export function Footer({ settings }: FooterProps) {
         <p className="text-body text-ink">The craft is in what I leave out.</p>
         <p className="text-body text-ink">More play.</p>
         <p className="meta mt-4">
-          {settings.location} &middot;{" "}
-          <Link href="/services" className="link group">
-            {settings.availability.label}
-            <span
-              className="ml-1 inline-block transition-[translate] duration-150 ease-out group-hover:translate-x-0.5"
-              aria-hidden="true"
-            >
-              →
-            </span>
-          </Link>
+          {settings.location} &middot; {settings.availability.label}
         </p>
       </motion.div>
 

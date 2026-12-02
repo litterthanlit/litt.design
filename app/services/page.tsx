@@ -8,6 +8,7 @@ import { siteSettings } from "@/data/site";
 export const metadata: Metadata = {
   title: "Launch sites for AI & dev-tool startups",
   description: POSITIONING,
+  robots: { index: false, follow: false },
   alternates: { canonical: "/services" },
   openGraph: {
     title: "Services | litt.design",
