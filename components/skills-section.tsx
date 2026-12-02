@@ -1,11 +1,22 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { HomeRow } from "@/components/home-row";
 import type { Skill } from "@/data/skills";
 
-function CopyCommand({ command }: { command: string }) {
+function CopyCommand({
+  command,
+  name,
+  repoUrl,
+}: {
+  command: string;
+  name: string;
+  repoUrl: string;
+}) {
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
+  const [hasCopied, setHasCopied] = useState(false);
+  const reduceMotion = useReducedMotion() ?? false;
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -37,6 +48,7 @@ function CopyCommand({ command }: { command: string }) {
 
     if (timerRef.current) clearTimeout(timerRef.current);
     setStatus(ok ? "copied" : "failed");
+    if (ok) setHasCopied(true);
     timerRef.current = setTimeout(() => setStatus("idle"), 1800);
   }
 
@@ -79,6 +91,26 @@ function CopyCommand({ command }: { command: string }) {
           </span>
         </span>
       </button>
+      {hasCopied && (
+        <motion.p
+          initial={reduceMotion ? { opacity: 1 } : { opacity: 0, y: 4 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: reduceMotion ? 0 : 0.2, ease: "easeOut" }}
+          className="mt-2 text-meta text-muted"
+        >
+          If it helps,{" "}
+          <a
+            href={repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block py-0.5 text-ink underline decoration-ink/30 decoration-1 underline-offset-4 transition-[text-decoration-color] duration-150 ease-out hover:decoration-ink pointer-coarse:py-2"
+          >
+            star {name} on GitHub
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          .
+        </motion.p>
+      )}
       <span className="sr-only" role="status" aria-live="polite">
         {status === "copied"
           ? `Copied ${command} to clipboard.`
@@ -108,7 +140,11 @@ export function SkillsSection({ skills }: { skills: Skill[] }) {
               </a>
             </h3>
             <p className="mt-1 text-body text-muted">{skill.summary}</p>
-            <CopyCommand command={skill.install} />
+            <CopyCommand
+              command={skill.install}
+              name={skill.name}
+              repoUrl={skill.repoUrl}
+            />
           </li>
         ))}
       </ul>
