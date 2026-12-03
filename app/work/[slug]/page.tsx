@@ -26,13 +26,28 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return {};
   }
 
+  const image = sliderSlugs.includes(project.slug)
+    ? {
+        url: coverFor(project.slug),
+        width: 1600,
+        height: 1000,
+        alt: `${project.title} — ${project.oneLineOutcome}`,
+      }
+    : OG_IMAGE;
+
   return {
     title: project.title,
     description: project.oneLineOutcome,
     openGraph: {
       title: `${project.title} | litt.design`,
       description: project.oneLineOutcome,
-      images: [OG_IMAGE],
+      images: [image],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.title} | litt.design`,
+      description: project.oneLineOutcome,
+      images: [image],
     },
   };
 }
