@@ -11,24 +11,24 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://litt.design"),
   title: {
-    default: "litt.design",
+    default: "litt.design — Nick Georgiev",
     template: "%s | litt.design",
   },
   description:
-    "Nick is a designer and developer building sites, products, and tools for creators — simple, usable, and considered.",
+    "Designer who builds. Sites, products, tools, and agent skills — simple, usable, and considered.",
   openGraph: {
-    title: "litt.design",
+    title: "litt.design — Nick Georgiev",
     description:
-      "Sites, products, and tools for creators. The craft is in what I leave out.",
+      "Designer who builds. Sites, products, tools, and agent skills.",
     type: "website",
     url: "https://litt.design",
     images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "litt.design",
+    title: "litt.design — Nick Georgiev",
     description:
-      "Sites, products, and tools for creators. The craft is in what I leave out.",
+      "Designer who builds. Sites, products, tools, and agent skills.",
     images: [OG_IMAGE],
   },
 };

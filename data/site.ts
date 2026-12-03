@@ -4,10 +4,10 @@ export const BOOKING_URL = "https://cal.com/nick-georgiev-1qq4zg/15min";
 
 // Social platforms don't render SVG previews, so the share card is a PNG
 export const OG_IMAGE = {
-  url: "/og.png",
+  url: "/og-card.png",
   width: 1200,
   height: 630,
-  alt: "litt.design. Web experiences, brand identity, and motion that moves business.",
+  alt: "Nick Georgiev — Designer who builds. Sites, products, tools, and agent skills at litt.design.",
 };
 
 export const siteSettings: SiteSettings = {
