@@ -208,7 +208,7 @@ export const projects: Project[] = [
     coverMedia: {
       background: "linear-gradient(135deg, #ff6a13 0%, #0a0a0a 100%)",
     },
-    externalUrl: "https://github.com/litterthanlit/vyo",
+    externalUrl: "https://vyo-nine.vercel.app/",
     heroFrames: [
       { id: "vyo-1", background: "linear-gradient(180deg, #0A0A0A, #FF6A13)", focus: 0.3 },
       { id: "vyo-2", background: "linear-gradient(180deg, #FF6A13, #0A0A0A)", focus: 0.5 },

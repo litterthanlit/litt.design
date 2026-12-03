@@ -5,8 +5,7 @@
 // The covers are flat: a solid ground with crisp pieces of the real product
 // on it, and the composition does the work (scale, crop, edges, air). There is
 // no blur, no grain, no light and no shadow, except what a capture carries in
-// itself. Vyo is the one exception: its soft orange field is part of its Block
-// style. Sources are captured from the live sites into scripts/covers/.cache,
+// itself. Sources are captured from the live sites into scripts/covers/.cache,
 // which is gitignored.
 //
 //   node scripts/covers/build.mjs            every scene
@@ -33,6 +32,12 @@ const SHAPES = {
 };
 
 const LITT = "https://littmd.vercel.app/";
+const VYO = "https://vyo-nine.vercel.app";
+const VYO_POSTERS = [
+  { file: "vyo-obsidian-960.webp", light: false },
+  { file: "vyo-riso-960.webp", light: true },
+  { file: "vyo-optics-960.webp", light: false },
+];
 
 // litt.md's own wall: its components, by their wall tile's id, on raised tiles
 // over the stone page, in columns, so every component in a column shows at one
@@ -41,6 +46,12 @@ const LITT_WALL = {
   landscape: { margin: [20, 20], columns: [["chart", "dot-plot"], ["switch", "slide-confirm", "button"]] },
 };
 const LITT_TILES = [...new Set(Object.values(LITT_WALL).flatMap((s) => s.columns.flat()))];
+
+const download = (url) => async () => {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`${res.status} fetching ${url}`);
+  return Buffer.from(await res.arrayBuffer());
+};
 
 // The screenshot is clipped to the element's whole CSS pixels, so no sliver of
 // the page shows at an edge, and grown by margin px to keep what overflows it.
@@ -118,6 +129,7 @@ const SOURCES = {
     locate: (p) => p.locator("article.group").nth(1).locator("div.max-w-\\[240px\\]"),
   }),
   "wavr-horizon-glow.png": wavrLook("Horizon Glow"),
+  ...Object.fromEntries(VYO_POSTERS.map(({ file }) => [file, download(`${VYO}/assets/img/${file}`)])),
   // A component as its wall tile draws it, without most of the tile's air. A tile mounts its component once it scrolls into view.
   ...Object.fromEntries(
     LITT_TILES.map((id) => [
@@ -162,8 +174,8 @@ const SCENES = {
       landscape: [{ src: "studio-taste.png", x: 50, y: 50, w: 57 }],
     },
   },
-  vyo: { html: vyo },
-  "litt-md": { html: littWall },
+  vyo: { html: vyo, sources: VYO_POSTERS.map((p) => p.file) },
+  "litt-md": { html: littWall, sources: LITT_TILES.map((id) => `litt-${id}.png`) },
   // One look, edge to edge: the horizon of light Wavr draws on its canvas
   wavr: {
     ground: "#05060c",
@@ -175,47 +187,14 @@ const SCENES = {
   },
 };
 
-// Vyo's own Block style: one hue, out of focus, with the features stacked as
-// black blocks, each tagged with a status tab. Words sit on blocks, never on the field.
-// Each shape sets the 12 columns' outer edges, the top of the stack and each block's height.
-const VYO = {
-  landscape: { left: 48, right: 48, top: 56, rows: [88, 104, 88, 88] },
-};
-
-function vyo(shape) {
-  const { w: W } = SHAPES[shape];
-  const { left, right, top, rows } = VYO[shape];
-  const gutter = 16;
-  const colW = (W - left - right - 11 * gutter) / 12;
-  const col = (n) => left + n * (colW + gutter);
-  const span = (a, b) => col(b) - col(a) - gutter;
-  const blocks = [
-    { from: 2, to: 8, tab: "Scan", say: "Reads the repository" },
-    { from: 4, to: 12, tab: "App guide", say: "How the app works, in plain English" },
-    { from: 1, to: 7, tab: "Project story", say: "The sheet you sell it with" },
-    { from: 3, to: 10, tab: "Exploded view", say: "Its real parts, drawn from the code" },
-  ];
-  let y = top;
-  const stack = blocks.map((b, i) => {
-    const h = rows[i];
-    const at = y;
-    y += h;
-    return `
-      <div style="position:absolute;left:${col(b.from)}px;top:${at}px;width:${span(b.from, b.to)}px;height:${h}px;background:#0a0a0a">
-        <div style="position:absolute;top:-12px;${i % 2 ? "right:0" : "left:0"};height:24px;padding:0 8px;display:flex;gap:6px;align-items:center;background:#ffcc00;font:700 10px/1 'Helvetica Neue',Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#0a0a0a">${b.tab}<span style="font-weight:400">Live</span></div>
-        <p style="margin:0;padding:20px 16px 0;font:500 14px/24px 'Helvetica Neue',Arial,sans-serif;color:#fff">${b.say}</p>
-      </div>`;
+// Three optical prints of Vyo's own codebase (obsidian, riso, optics) laid flat
+// on the site's warm paper ground, with a hairline around the light sheet.
+function vyo() {
+  const sheets = VYO_POSTERS.map(({ file, light }) => {
+    const edge = light ? "box-shadow:0 0 0 1px rgba(10,10,10,0.08);" : "";
+    return `<div style="flex:1;min-width:0"><img src="${cached(file)}" style="display:block;width:100%;height:auto;${edge}"></div>`;
   });
-  return `
-    <div class="ground" style="background:#f2560a">
-      <div style="position:absolute;inset:-20%;filter:blur(60px)">
-        <div style="position:absolute;left:8%;top:6%;width:52%;height:58%;border-radius:50%;background:#ffb27a"></div>
-        <div style="position:absolute;left:52%;top:40%;width:56%;height:62%;border-radius:50%;background:#b83300"></div>
-        <div style="position:absolute;left:30%;top:58%;width:34%;height:40%;border-radius:50%;background:#ff8a3d"></div>
-      </div>
-    </div>
-    ${stack.join("")}
-    <div style="position:absolute;left:${col(8)}px;top:${y + 24}px;padding:8px 12px;background:#fff;font:700 18px/24px 'Helvetica Neue',Arial,sans-serif;letter-spacing:-.01em;color:#0a0a0a">Vyo<span style="color:#e4002b">.</span></div>`;
+  return `<div class="ground" style="background:#f3f3f1;display:flex;align-items:center;justify-content:center;gap:18px;padding:0 28px;box-sizing:border-box">${sheets.join("")}</div>`;
 }
 
 function littWall(shape) {
@@ -244,9 +223,9 @@ const fresh = args.includes("--fresh");
 const only = args.filter((a) => !a.startsWith("--"));
 const slugs = only.length ? only : Object.keys(SCENES);
 for (const slug of slugs) if (!SCENES[slug]) throw new Error(`No scene named ${slug}. Scenes: ${Object.keys(SCENES).join(", ")}`);
-// Capture only what the chosen scenes draw. A scene with `html` may use any source.
+// Capture only what the chosen scenes draw. A scene with `html` lists its sources, or falls back to all.
 const wanted = new Set(
-  slugs.flatMap((slug) => (SCENES[slug].html ? Object.keys(SOURCES) : Object.values(SCENES[slug].shapes).flat().map((o) => o.src))),
+  slugs.flatMap((slug) => SCENES[slug].sources ?? (SCENES[slug].html ? Object.keys(SOURCES) : Object.values(SCENES[slug].shapes).flat().map((o) => o.src))),
 );
 
 fs.mkdirSync(CACHE, { recursive: true });

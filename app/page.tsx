@@ -1,11 +1,12 @@
-import Link from "next/link";
 import { WorkSection } from "@/components/work-section";
+import { SkillsSection } from "@/components/skills-section";
 import { ContributionGraph } from "@/components/contribution-graph";
 import { ThankYouOrb } from "@/components/footer";
 import { HomeRow } from "@/components/home-row";
 import { IntroSection } from "@/components/intro-section";
 import { SocialLinks } from "@/components/social-links";
 import { DirectionalTransition } from "@/components/view-transitions";
+import { skills } from "@/data/skills";
 import { workCards } from "@/data/work";
 import { BOOKING_URL, siteSettings } from "@/data/site";
 
@@ -40,21 +41,11 @@ export default function HomePage() {
             </a>
             .
           </p>
-          <p className="meta mt-2">
-            {location} &middot;{" "}
-            <Link href="/services" transitionTypes={["nav-forward"]} className="link group">
-              See services
-              <span
-                className="ml-1 inline-block transition-[translate] duration-150 ease-out group-hover:translate-x-0.5"
-                aria-hidden="true"
-              >
-                →
-              </span>
-            </Link>
-          </p>
+          <p className="meta mt-2">{location}</p>
         </HomeRow>
 
         <WorkSection cards={workCards()} />
+        <SkillsSection skills={skills} />
         <ContributionGraph username="litterthanlit" />
 
         <HomeRow id="elsewhere" label="Elsewhere">
