@@ -53,7 +53,7 @@ function CopyCommand({
   }
 
   return (
-    <div className="pt-3">
+    <div className="pt-2.5">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <button
           type="button"
@@ -141,32 +141,33 @@ export function SkillsSection({ skills }: { skills: Skill[] }) {
 
   return (
     <HomeRow id="skills" label="Skills">
-      <ul className="max-w-[560px] space-y-5">
+      <div className="-my-2 max-w-[680px]">
         {skills.map((skill) => {
           const isOpen = openSlug === skill.slug;
           const panelId = `skill-install-${skill.slug}`;
 
           return (
-            <li key={skill.slug}>
+            <div key={skill.slug}>
               <button
                 type="button"
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpenSlug(isOpen ? null : skill.slug)}
-                className="group block w-full cursor-pointer text-left"
+                className="group -mx-2 flex w-[calc(100%+1rem)] cursor-pointer items-baseline justify-between rounded-md px-2 py-2 text-left transition-colors duration-150 ease-out hover:bg-[rgba(0,0,0,0.03)] focus-visible:outline-offset-0 active:bg-[rgba(0,0,0,0.05)] motion-reduce:transition-none"
               >
-                <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="text-body font-medium text-ink transition-opacity duration-150 ease-out group-hover:opacity-70 motion-reduce:transition-none">
-                    {skill.name}
-                  </h3>
+                <span className="flex items-center gap-1.5 text-body font-medium text-ink">
+                  {skill.name}
                   <span
+                    className={`text-muted transition-[opacity,translate] duration-200 ease-out motion-reduce:transition-none ${
+                      isOpen
+                        ? "translate-x-0 opacity-100"
+                        : "-translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
+                    }`}
                     aria-hidden="true"
-                    className="text-meta text-ink/30 transition-colors duration-150 ease-out group-hover:text-ink/70 motion-reduce:transition-none"
                   >
-                    {isOpen ? "−" : "+"}
+                    {isOpen ? "↓" : "→"}
                   </span>
-                </div>
-                <p className="mt-1 text-body text-muted">{skill.summary}</p>
+                </span>
               </button>
 
               <AnimatePresence initial={false}>
@@ -183,18 +184,23 @@ export function SkillsSection({ skills }: { skills: Skill[] }) {
                     }
                     className="overflow-hidden"
                   >
-                    <CopyCommand
-                      command={skill.install}
-                      name={skill.name}
-                      repoUrl={skill.repoUrl}
-                    />
+                    <div className="pb-4 pt-1">
+                      <p className="max-w-[560px] text-body text-muted">
+                        {skill.summary}
+                      </p>
+                      <CopyCommand
+                        command={skill.install}
+                        name={skill.name}
+                        repoUrl={skill.repoUrl}
+                      />
+                    </div>
                   </motion.div>
                 )}
               </AnimatePresence>
-            </li>
+            </div>
           );
         })}
-      </ul>
+      </div>
     </HomeRow>
   );
 }
