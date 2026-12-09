@@ -37,19 +37,11 @@ export function SiteHeader() {
           <AnimatePresence>
             {showTooltip && (
               <motion.span
-                className="absolute left-full top-1/2 ml-3 whitespace-nowrap rounded-full border border-[rgba(0,0,0,0.08)] bg-white px-3.5 py-1.5 text-[12px] text-[#0a0a0a]"
-                initial={
-                  reduceMotion
-                    ? { opacity: 0 }
-                    : { opacity: 0, x: -6, scale: 0.96, filter: "blur(4px)" }
-                }
-                animate={{ opacity: 1, x: 0, scale: 1, filter: "blur(0px)" }}
-                exit={
-                  reduceMotion
-                    ? { opacity: 0 }
-                    : { opacity: 0, x: -4, scale: 0.97, filter: "blur(2px)" }
-                }
-                transition={{ type: "spring", stiffness: 300, damping: 25 }}
+                className="absolute left-full top-1/2 ml-3 -translate-y-1/2 whitespace-nowrap border border-line bg-canvas px-3 py-1 text-[12px] text-ink"
+                initial={reduceMotion ? { opacity: 0 } : { opacity: 0, x: -4 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={reduceMotion ? { opacity: 0 } : { opacity: 0, x: -2 }}
+                transition={{ duration: reduceMotion ? 0 : 0.14, ease: [0.16, 1, 0.3, 1] }}
               >
                 frame by frame
               </motion.span>

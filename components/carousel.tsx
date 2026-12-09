@@ -3,11 +3,11 @@
 import { useRef, type DragEvent, type FocusEvent, type MouseEvent, type PointerEvent, type ReactNode, type Ref } from "react";
 import { motion, useReducedMotion, type HTMLMotionProps, type Variants } from "framer-motion";
 
-export const SPRING = { type: "spring", stiffness: 260, damping: 25 } as const;
+export const SPRING = { type: "spring", stiffness: 460, damping: 42, mass: 1 } as const;
 
 const entrance: Variants = {
-  hidden: { opacity: 0, y: 20, filter: "blur(4px)" },
-  shown: { opacity: 1, y: 0, filter: "blur(0px)", transitionEnd: { filter: "none" } },
+  hidden: { opacity: 0, y: 8 },
+  shown: { opacity: 1, y: 0 },
 };
 
 type CarouselProps = { label: string } & Pick<HTMLMotionProps<"div">, "children" | "onKeyDown" | "onFocus" | "onBlur">;
@@ -45,9 +45,9 @@ export function Slide({ index, count, className = "", ...rest }: SlideProps) {
       role="group"
       aria-roledescription="slide"
       aria-label={`${index + 1} of ${count}`}
-      className={`motion-reduce:opacity-100! motion-reduce:transform-none! motion-reduce:filter-none! ${className}`}
+      className={`motion-reduce:opacity-100! motion-reduce:transform-none! ${className}`}
       variants={entrance}
-      transition={reduce ? { duration: 0 } : { ...SPRING, delay: index * 0.05 }}
+      transition={reduce ? { duration: 0 } : { duration: 0.24, ease: [0.16, 1, 0.3, 1], delay: index * 0.03 }}
       {...rest}
     />
   );
@@ -64,13 +64,14 @@ type RoundButtonProps = { icon: keyof typeof ICONS; label: string; disabled?: bo
 
 // aria-disabled rather than disabled, so focus stays on the button at either end
 export function RoundButton({ icon, label, disabled = false, onClick }: RoundButtonProps) {
+  const nudge = icon === "previous" ? "active:-translate-x-0.5" : icon === "next" ? "active:translate-x-0.5" : "";
   return (
     <button
       type="button"
       aria-label={label}
       aria-disabled={disabled || undefined}
       onClick={disabled ? undefined : onClick}
-      className="grid size-9 cursor-pointer place-items-center text-charcoal transition-[color,scale] duration-150 ease-out hover:text-ink active:scale-[0.94] aria-disabled:cursor-default aria-disabled:text-charcoal/25 aria-disabled:hover:text-charcoal/25 aria-disabled:active:scale-100 pointer-coarse:size-11 motion-reduce:transition-none motion-reduce:active:scale-100"
+      className={`grid size-9 cursor-pointer place-items-center text-charcoal transition-[color,translate] duration-100 ease-out hover:text-ink aria-disabled:cursor-default aria-disabled:text-charcoal/25 aria-disabled:hover:text-charcoal/25 aria-disabled:active:translate-x-0 pointer-coarse:size-11 motion-reduce:transition-none motion-reduce:active:translate-x-0 ${nudge}`}
     >
       <svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="butt" strokeLinejoin="miter" aria-hidden="true">
         <path d={ICONS[icon]} />

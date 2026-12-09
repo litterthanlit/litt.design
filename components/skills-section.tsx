@@ -104,7 +104,7 @@ export function SkillsSection({ skills }: { skills: Skill[] }) {
                 aria-expanded={isOpen}
                 aria-controls="skill-install-panel"
                 onClick={() => setOpenSlug(isOpen ? null : skill.slug)}
-                className={`flex min-h-[76px] cursor-pointer flex-col justify-between px-3 py-2.5 text-left transition-colors duration-150 ease-out motion-reduce:transition-none ${
+                className={`flex min-h-[76px] cursor-pointer flex-col justify-between px-3 py-2.5 text-left transition-colors duration-100 ease-out motion-reduce:transition-none ${
                   isOpen
                     ? "bg-accent-hover"
                     : "bg-accent hover:bg-accent-hover active:bg-accent-hover"
@@ -132,7 +132,7 @@ export function SkillsSection({ skills }: { skills: Skill[] }) {
               transition={
                 reduceMotion
                   ? { duration: 0 }
-                  : { duration: 0.2, ease: [0.22, 1, 0.36, 1] }
+                  : { duration: 0.15, ease: [0.16, 1, 0.3, 1] }
               }
               className="overflow-hidden"
             >

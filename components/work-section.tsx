@@ -152,10 +152,10 @@ function Caption({ card, reduce, children }: { card: WorkCard; reduce: boolean; 
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={card.key}
-            initial={{ opacity: 0, y: 8, filter: "blur(4px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            exit={{ opacity: 0, y: -4, filter: "blur(4px)", transition: { duration: reduce ? 0 : 0.12 } }}
-            transition={reduce ? { duration: 0 } : SPRING}
+            initial={{ opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -3, transition: { duration: reduce ? 0 : 0.09, ease: [0.2, 0, 0, 1] } }}
+            transition={reduce ? { duration: 0 } : { duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
           >
             <h3 className="text-body font-medium text-ink">{card.title}</h3>
             <p className="mt-1 text-body text-ink/60">{card.summary}</p>
