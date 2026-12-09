@@ -9,15 +9,6 @@ export type Skill = {
 
 export const skills: Skill[] = [
   {
-    slug: "git-wrapped",
-    name: "git-wrapped",
-    tag: "recap",
-    summary:
-      "Local-first GitHub Wrapped — interactive story slides and a shareable poster, built on your machine.",
-    install: "npx skills add litterthanlit/Git-wrapped",
-    repoUrl: "https://github.com/litterthanlit/Git-wrapped",
-  },
-  {
     slug: "vyo",
     name: "vyo",
     tag: "explainer",
@@ -25,6 +16,15 @@ export const skills: Skill[] = [
       "Draws a codebase as a single poster or looping cover anyone can read, no code required.",
     install: "npx -y @litterthanlit/vyo init",
     repoUrl: "https://github.com/litterthanlit/vyo",
+  },
+  {
+    slug: "git-wrapped",
+    name: "git-wrapped",
+    tag: "recap",
+    summary:
+      "Local-first GitHub Wrapped — interactive story slides and a shareable poster, built on your machine.",
+    install: "npx skills add litterthanlit/Git-wrapped",
+    repoUrl: "https://github.com/litterthanlit/Git-wrapped",
   },
   {
     slug: "continuity",
