@@ -16,9 +16,9 @@
 
   /* Type scale: three sizes. Hierarchy comes from colour and weight,
      not size — titles are ink/medium, supporting text is muted. */
-  --text-intro: 1.125rem; /* 18px — the intro statement */
-  --text-intro--line-height: 1.6;
-  --text-intro--letter-spacing: -0.015em;
+  --text-intro: 1.25rem; /* 20px — editorial lead statement */
+  --text-intro--line-height: 1.5;
+  --text-intro--letter-spacing: -0.02em;
   --text-body: 0.875rem; /* 14px — titles, descriptions, labels, links */
   --text-body--line-height: 1.6;
   --text-body--letter-spacing: -0.006em;
@@ -42,9 +42,7 @@ html {
 body {
   min-height: 100vh;
   font-family: var(--font-sans), system-ui, sans-serif;
-  background:
-    radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.03) 1px, transparent 0) 0 0 / 24px 24px,
-    var(--color-canvas);
+  background: var(--color-canvas);
   position: relative;
 }
 
