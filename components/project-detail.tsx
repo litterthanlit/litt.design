@@ -12,8 +12,8 @@ type ProjectDetailProps = {
 };
 
 // The homepage card's grey frame around a 16:10 picture
-const FRAME = "rounded-[6px] bg-card p-1";
-const PICTURE = "relative aspect-[16/10] overflow-hidden rounded-[4px] bg-card-hover";
+const FRAME = "rounded-[12px] bg-card p-1";
+const PICTURE = "relative aspect-[16/10] overflow-hidden rounded-[8px] bg-card-hover";
 
 function hostname(url: string) {
   return new URL(url).hostname.replace(/^www\./, "");
@@ -26,10 +26,10 @@ export function ProjectDetail({ project, cover, nextProject, nextCover }: Projec
   return (
     <main>
       {/* Lines up with the rows, like the homepage intro */}
-      <section className="section-shell pt-16 pb-10 md:pt-24 md:pb-14">
-        <h1 className="reveal-in max-w-[800px] text-[24px] leading-[1.16] tracking-[-0.03em] md:pl-[120px] md:text-[28px]">
+      <section className="section-shell pt-16 pb-4 md:pt-24 md:pb-6">
+        <h1 className="reveal-in max-w-[800px] text-body md:pl-[120px]">
           <span className="block font-medium text-ink">{project.title}</span>
-          <span className="block font-normal text-muted">{project.oneLineOutcome}</span>
+          <span className="block text-muted">{project.oneLineOutcome}</span>
         </h1>
       </section>
 

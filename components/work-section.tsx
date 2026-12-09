@@ -162,8 +162,8 @@ function Caption({ card, reduce, children }: { card: WorkCard; reduce: boolean; 
             exit={{ opacity: 0, y: -4, filter: "blur(4px)", transition: { duration: reduce ? 0 : 0.12 } }}
             transition={reduce ? { duration: 0 } : SPRING}
           >
-            <h3 className="text-[16px] leading-[1.35] tracking-[-0.02em] font-medium text-ink">{card.title}</h3>
-            <p className="mt-1.5 text-body text-ink/60">{card.summary}</p>
+            <h3 className="text-body font-medium text-ink">{card.title}</h3>
+            <p className="mt-1 text-body text-ink/60">{card.summary}</p>
             <p className="meta mt-3">
               {card.category} · {card.year}
             </p>
@@ -179,9 +179,9 @@ function Caption({ card, reduce, children }: { card: WorkCard; reduce: boolean; 
 // a plain <a> to /art
 function Picture({ card }: { card: WorkCard }) {
   const frame =
-    "group block h-full rounded-[6px] bg-card p-1 transition-colors duration-150 ease-out hover:bg-card-hover active:bg-card-hover focus-visible:outline-offset-4";
+    "group block h-full rounded-[12px] bg-card p-1 transition-colors duration-150 ease-out hover:bg-card-hover active:bg-card-hover focus-visible:outline-offset-4";
   const image = (
-    <div className="relative aspect-[16/10] overflow-hidden rounded-[4px] bg-card-hover">
+    <div className="relative aspect-[16/10] overflow-hidden rounded-[8px] bg-card-hover">
       <Image src={card.cover} alt={card.alt} fill sizes="(min-width: 1024px) 460px, 80vw" draggable={false} className="object-cover" />
     </div>
   );
