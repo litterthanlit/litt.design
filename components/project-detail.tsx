@@ -12,8 +12,8 @@ type ProjectDetailProps = {
 };
 
 // The homepage card's grey frame around a 16:10 picture
-const FRAME = "rounded-[12px] bg-card p-1";
-const PICTURE = "relative aspect-[16/10] overflow-hidden rounded-[8px] bg-card-hover";
+const FRAME = "bg-card p-1";
+const PICTURE = "relative aspect-[16/10] overflow-hidden bg-card-hover";
 
 function hostname(url: string) {
   return new URL(url).hostname.replace(/^www\./, "");

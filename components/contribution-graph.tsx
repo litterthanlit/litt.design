@@ -1,13 +1,13 @@
 import { HomeRow } from "@/components/home-row";
 import { getContributions } from "@/lib/github-contributions";
 
-// Monochrome ink scale to match the rest of the site
+// Warm charcoal scale to match the palette
 const LEVEL_COLORS = [
-  "rgba(10,10,10,0.06)",
-  "rgba(10,10,10,0.2)",
-  "rgba(10,10,10,0.4)",
-  "rgba(10,10,10,0.65)",
-  "rgba(10,10,10,0.9)",
+  "rgba(76,68,68,0.08)",
+  "rgba(76,68,68,0.22)",
+  "rgba(76,68,68,0.42)",
+  "rgba(76,68,68,0.68)",
+  "rgba(76,68,68,0.92)",
 ];
 
 const MOBILE_WEEKS = 26; // phones show the last ~6 months
@@ -67,7 +67,7 @@ export async function ContributionGraph({ username }: { username: string }) {
                       title={`${day.count === 0 ? "No" : day.count} contribution${
                         day.count === 1 ? "" : "s"
                       } on ${formatDay(day.date)}`}
-                      className="aspect-square w-full rounded-[2px] transition-shadow duration-100 hover:shadow-[0_0_0_1px_rgba(10,10,10,0.5)]"
+                      className="aspect-square w-full transition-shadow duration-100 hover:shadow-[0_0_0_1px_rgba(76,68,68,0.5)]"
                       style={{
                         gridRow: new Date(`${day.date}T00:00:00Z`).getUTCDay() + 1,
                         background: LEVEL_COLORS[day.level],
@@ -88,7 +88,7 @@ export async function ContributionGraph({ username }: { username: string }) {
             {LEVEL_COLORS.map((color) => (
               <span
                 key={color}
-                className="h-2.5 w-2.5 rounded-[2px]"
+                className="h-2.5 w-2.5"
                 style={{ background: color }}
               />
             ))}

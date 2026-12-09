@@ -5,15 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { HomeRow } from "@/components/home-row";
 import type { Skill } from "@/data/skills";
 
-function InstallRow({
-  command,
-  name,
-  repoUrl,
-}: {
-  command: string;
-  name: string;
-  repoUrl: string;
-}) {
+function InstallPanel({ skill }: { skill: Skill }) {
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -26,12 +18,12 @@ function InstallRow({
   async function handleCopy() {
     let ok = false;
     try {
-      await navigator.clipboard.writeText(command);
+      await navigator.clipboard.writeText(skill.install);
       ok = true;
     } catch {
       try {
         const input = document.createElement("textarea");
-        input.value = command;
+        input.value = skill.install;
         input.setAttribute("readonly", "");
         input.style.position = "fixed";
         input.style.opacity = "0";
@@ -50,42 +42,45 @@ function InstallRow({
   }
 
   return (
-    <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 border-t border-line pt-2.5">
-      <button
-        type="button"
-        onClick={handleCopy}
-        aria-label={
-          status === "copied"
-            ? `Copied ${command}`
-            : `Copy install command for ${name}: ${command}`
-        }
-        className="group inline-flex min-w-0 cursor-pointer items-baseline gap-3 text-left"
-      >
-        <code className="min-w-0 break-all font-mono text-[12px] leading-[1.4] text-ink">
-          {command}
-        </code>
-        <span className="meta shrink-0 transition-colors duration-150 ease-out group-hover:text-ink">
-          {status === "copied" ? "Copied" : status === "failed" ? "Error" : "Copy"}
+    <div className="mt-3 bg-panel p-4">
+      <p className="max-w-[560px] text-body text-muted">{skill.summary}</p>
+      <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 border-t border-line pt-2.5">
+        <button
+          type="button"
+          onClick={handleCopy}
+          aria-label={
+            status === "copied"
+              ? `Copied ${skill.install}`
+              : `Copy install command for ${skill.name}: ${skill.install}`
+          }
+          className="group inline-flex min-w-0 cursor-pointer items-baseline gap-3 text-left"
+        >
+          <code className="min-w-0 break-all font-mono text-[12px] leading-[1.4] text-ink">
+            {skill.install}
+          </code>
+          <span className="meta shrink-0 transition-colors duration-150 ease-out group-hover:text-ink">
+            {status === "copied" ? "Copied" : status === "failed" ? "Error" : "Copy"}
+          </span>
+        </button>
+
+        <a
+          href={skill.repoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="link shrink-0 text-meta"
+        >
+          GitHub <span aria-hidden="true">↗</span>
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
+
+        <span className="sr-only" role="status" aria-live="polite">
+          {status === "copied"
+            ? `Copied ${skill.install} to clipboard.`
+            : status === "failed"
+              ? "Could not copy command."
+              : ""}
         </span>
-      </button>
-
-      <a
-        href={repoUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="link shrink-0 text-meta"
-      >
-        GitHub <span aria-hidden="true">↗</span>
-        <span className="sr-only"> (opens in a new tab)</span>
-      </a>
-
-      <span className="sr-only" role="status" aria-live="polite">
-        {status === "copied"
-          ? `Copied ${command} to clipboard.`
-          : status === "failed"
-            ? "Could not copy command."
-            : ""}
-      </span>
+      </div>
     </div>
   );
 }
@@ -93,67 +88,58 @@ function InstallRow({
 export function SkillsSection({ skills }: { skills: Skill[] }) {
   const [openSlug, setOpenSlug] = useState<string | null>(null);
   const reduceMotion = useReducedMotion() ?? false;
+  const activeSkill = skills.find((s) => s.slug === openSlug) ?? null;
 
   return (
     <HomeRow id="skills" label="Skills">
-      <div className="max-w-[680px] space-y-2">
-        {skills.map((skill) => {
-          const isOpen = openSlug === skill.slug;
-          const panelId = `skill-install-${skill.slug}`;
+      <div className="max-w-[680px]">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          {skills.map((skill) => {
+            const isOpen = openSlug === skill.slug;
 
-          return (
-            <div
-              key={skill.slug}
-              className="overflow-hidden rounded-[12px] border border-line transition-colors duration-150 ease-out hover:border-ink/20 motion-reduce:transition-none"
-            >
+            return (
               <button
+                key={skill.slug}
                 type="button"
                 aria-expanded={isOpen}
-                aria-controls={panelId}
+                aria-controls="skill-install-panel"
                 onClick={() => setOpenSlug(isOpen ? null : skill.slug)}
-                className="group flex w-full cursor-pointer items-baseline justify-between gap-4 px-4 py-3 text-left"
+                className={`flex min-h-[112px] cursor-pointer flex-col justify-between p-4 text-left transition-colors duration-150 ease-out motion-reduce:transition-none ${
+                  isOpen
+                    ? "bg-accent-hover"
+                    : "bg-accent hover:bg-accent-hover active:bg-accent-hover"
+                }`}
               >
-                <span className="text-body font-medium text-ink">
+                <span className="text-[17px] leading-[1.2] tracking-[-0.02em] font-normal text-ink">
                   {skill.name}
                 </span>
-                <span
-                  aria-hidden="true"
-                  className="text-meta text-ink/35 transition-colors duration-150 ease-out group-hover:text-ink/70 motion-reduce:transition-none"
-                >
-                  {isOpen ? "−" : "+"}
+                <span className="self-end text-[15px] leading-[1.2] tracking-[-0.01em] font-normal text-ink">
+                  {skill.tag}
                 </span>
               </button>
+            );
+          })}
+        </div>
 
-              <AnimatePresence initial={false}>
-                {isOpen && (
-                  <motion.div
-                    id={panelId}
-                    initial={reduceMotion ? { opacity: 1 } : { height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={reduceMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
-                    transition={
-                      reduceMotion
-                        ? { duration: 0 }
-                        : { duration: 0.2, ease: [0.22, 1, 0.36, 1] }
-                    }
-                    className="overflow-hidden"
-                  >
-                    <div className="px-4 pb-3.5">
-                      <p className="max-w-[560px] text-body text-muted">
-                        {skill.summary}
-                      </p>
-                      <InstallRow
-                        command={skill.install}
-                        name={skill.name}
-                        repoUrl={skill.repoUrl}
-                      />
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          );
-        })}
+        <AnimatePresence initial={false}>
+          {activeSkill && (
+            <motion.div
+              id="skill-install-panel"
+              key={activeSkill.slug}
+              initial={reduceMotion ? { opacity: 1 } : { height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={reduceMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
+              transition={
+                reduceMotion
+                  ? { duration: 0 }
+                  : { duration: 0.2, ease: [0.22, 1, 0.36, 1] }
+              }
+              className="overflow-hidden"
+            >
+              <InstallPanel skill={activeSkill} />
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </HomeRow>
   );

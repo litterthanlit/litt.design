@@ -54,8 +54,8 @@ export function Slide({ index, count, className = "", ...rest }: SlideProps) {
 }
 
 const ICONS = {
-  previous: "M10 3.5 5.5 8l4.5 4.5",
-  next: "M6 3.5 10.5 8 6 12.5",
+  previous: "M11 3 5 8l6 5",
+  next: "M5 3 11 8l-6 5",
   pause: "M5.5 3.5v9M10.5 3.5v9",
   play: "M5.5 3.5v9l7-4.5z",
 };
@@ -70,9 +70,9 @@ export function RoundButton({ icon, label, disabled = false, onClick }: RoundBut
       aria-label={label}
       aria-disabled={disabled || undefined}
       onClick={disabled ? undefined : onClick}
-      className="grid size-11 place-items-center rounded-full bg-card text-ink transition-[background-color,scale] duration-150 ease-out hover:bg-card-hover active:scale-[0.96] aria-disabled:cursor-default aria-disabled:text-ink/30 aria-disabled:hover:bg-card aria-disabled:active:scale-100 motion-reduce:transition-none motion-reduce:active:scale-100"
+      className="grid size-9 cursor-pointer place-items-center text-charcoal transition-[color,scale] duration-150 ease-out hover:text-ink active:scale-[0.94] aria-disabled:cursor-default aria-disabled:text-charcoal/25 aria-disabled:hover:text-charcoal/25 aria-disabled:active:scale-100 pointer-coarse:size-11 motion-reduce:transition-none motion-reduce:active:scale-100"
     >
-      <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="butt" strokeLinejoin="miter" aria-hidden="true">
         <path d={ICONS[icon]} />
       </svg>
     </button>
