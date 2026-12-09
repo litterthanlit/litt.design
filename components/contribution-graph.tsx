@@ -1,13 +1,13 @@
 import { HomeRow } from "@/components/home-row";
 import { getContributions } from "@/lib/github-contributions";
 
-// Warm charcoal scale to match the palette
+// Cobalt blue scale contrasting the warm orange accent
 const LEVEL_COLORS = [
-  "rgba(76,68,68,0.08)",
-  "rgba(76,68,68,0.22)",
-  "rgba(76,68,68,0.42)",
-  "rgba(76,68,68,0.68)",
-  "rgba(76,68,68,0.92)",
+  "rgba(37,86,204,0.08)",
+  "rgba(37,86,204,0.24)",
+  "rgba(37,86,204,0.46)",
+  "rgba(37,86,204,0.72)",
+  "rgba(37,86,204,0.95)",
 ];
 
 const MOBILE_WEEKS = 26; // phones show the last ~6 months

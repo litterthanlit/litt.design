@@ -92,8 +92,8 @@ export function SkillsSection({ skills }: { skills: Skill[] }) {
 
   return (
     <HomeRow id="skills" label="Skills">
-      <div className="max-w-[680px]">
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <div className="max-w-[540px]">
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
           {skills.map((skill) => {
             const isOpen = openSlug === skill.slug;
 
@@ -104,16 +104,16 @@ export function SkillsSection({ skills }: { skills: Skill[] }) {
                 aria-expanded={isOpen}
                 aria-controls="skill-install-panel"
                 onClick={() => setOpenSlug(isOpen ? null : skill.slug)}
-                className={`flex min-h-[112px] cursor-pointer flex-col justify-between p-4 text-left transition-colors duration-150 ease-out motion-reduce:transition-none ${
+                className={`flex min-h-[76px] cursor-pointer flex-col justify-between px-3 py-2.5 text-left transition-colors duration-150 ease-out motion-reduce:transition-none ${
                   isOpen
                     ? "bg-accent-hover"
                     : "bg-accent hover:bg-accent-hover active:bg-accent-hover"
                 }`}
               >
-                <span className="text-[17px] leading-[1.2] tracking-[-0.02em] font-normal text-ink">
+                <span className="text-body leading-[1.2] tracking-[-0.015em] font-normal text-ink">
                   {skill.name}
                 </span>
-                <span className="self-end text-[15px] leading-[1.2] tracking-[-0.01em] font-normal text-ink">
+                <span className="self-end text-meta leading-[1.2] font-normal text-ink">
                   {skill.tag}
                 </span>
               </button>

@@ -11,8 +11,8 @@ type ProjectDetailProps = {
   nextCover: string;
 };
 
-// The homepage card's grey frame around a 16:10 picture
-const FRAME = "bg-card p-1";
+// Clean edge-to-edge 16:10 picture
+const FRAME = "";
 const PICTURE = "relative aspect-[16/10] overflow-hidden bg-card-hover";
 
 function hostname(url: string) {

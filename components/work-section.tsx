@@ -173,8 +173,7 @@ function Caption({ card, reduce, children }: { card: WorkCard; reduce: boolean; 
 // The picture in its grey frame, linking to the project: <Link> inside this app,
 // a plain <a> to /art
 function Picture({ card }: { card: WorkCard }) {
-  const frame =
-    "group block h-full bg-card p-1 transition-colors duration-150 ease-out hover:bg-card-hover active:bg-card-hover focus-visible:outline-offset-4";
+  const frame = "group block h-full focus-visible:outline-offset-4";
   const image = (
     <div className="relative aspect-[16/10] overflow-hidden bg-card-hover">
       <Image src={card.cover} alt={card.alt} fill sizes="(min-width: 1024px) 460px, 80vw" draggable={false} className="object-cover" />

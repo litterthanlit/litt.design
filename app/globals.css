@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-canvas: #FFFBF5;
+  --color-canvas: #fafafa;
   --color-panel: #F5F5F3;
   --color-line: rgba(76, 68, 68, 0.12);
   --color-ink: #0a0a0a;
   --color-muted: #616161;
   --color-charcoal: #4C4444;
-  --color-accent: #FCC970;
-  --color-accent-hover: #F9B43E;
+  --color-accent: #F9B43E;
+  --color-accent-hover: #E69F26;
   --color-accent-soft: #FFE0A9;
   --color-card: #EDEDED; /* neutral card fill */
   --color-card-hover: #E5E3DF; /* one step down, for hover and press */
