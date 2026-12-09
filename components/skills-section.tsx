@@ -96,13 +96,16 @@ export function SkillsSection({ skills }: { skills: Skill[] }) {
 
   return (
     <HomeRow id="skills" label="Skills">
-      <div className="max-w-[680px] divide-y divide-line overflow-hidden rounded-[12px] bg-card/60">
+      <div className="max-w-[680px] space-y-2">
         {skills.map((skill) => {
           const isOpen = openSlug === skill.slug;
           const panelId = `skill-install-${skill.slug}`;
 
           return (
-            <div key={skill.slug}>
+            <div
+              key={skill.slug}
+              className="overflow-hidden rounded-[12px] bg-card/60"
+            >
               <button
                 type="button"
                 aria-expanded={isOpen}
