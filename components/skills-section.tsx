@@ -104,14 +104,14 @@ export function SkillsSection({ skills }: { skills: Skill[] }) {
           return (
             <div
               key={skill.slug}
-              className="overflow-hidden rounded-[12px] bg-card/60"
+              className="overflow-hidden rounded-[12px] border border-line transition-colors duration-150 ease-out hover:border-ink/20 motion-reduce:transition-none"
             >
               <button
                 type="button"
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpenSlug(isOpen ? null : skill.slug)}
-                className="group flex w-full cursor-pointer items-baseline justify-between gap-4 px-4 py-3 text-left transition-colors duration-150 ease-out hover:bg-card-hover/60 active:bg-card-hover motion-reduce:transition-none"
+                className="group flex w-full cursor-pointer items-baseline justify-between gap-4 px-4 py-3 text-left"
               >
                 <span className="text-body font-medium text-ink">
                   {skill.name}
