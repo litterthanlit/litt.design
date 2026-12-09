@@ -1,17 +1,66 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --canvas: #fafafa;
+  --panel: #F5F5F3;
+  --line: rgba(76, 68, 68, 0.12);
+  --ink: #0a0a0a;
+  --muted: #616161;
+  --charcoal: #4C4444;
+  --accent: #F9B43E;
+  --accent-hover: #E69F26;
+  --accent-soft: #FFE0A9;
+  --card: #EDEDED;
+  --card-hover: #E5E3DF;
+  --eyebrow-color: rgb(10 10 10 / 0.2);
+  --meta-color: rgb(10 10 10 / 0.6);
+  --link-underline: rgb(76 68 68 / 0.35);
+  --selection-bg: #FFE0A9;
+  --contrib-0: rgba(37, 86, 204, 0.08);
+  --contrib-1: rgba(37, 86, 204, 0.24);
+  --contrib-2: rgba(37, 86, 204, 0.46);
+  --contrib-3: rgba(37, 86, 204, 0.72);
+  --contrib-4: rgba(37, 86, 204, 0.95);
+}
+
+.dark {
+  color-scheme: dark;
+  --canvas: #111110;
+  --panel: #1A1918;
+  --line: rgba(245, 243, 238, 0.12);
+  --ink: #F5F3EE;
+  --muted: #9E9B95;
+  --charcoal: #C8C3BC;
+  --accent: #F9B43E;
+  --accent-hover: #FCC970;
+  --accent-soft: rgba(249, 180, 62, 0.28);
+  --card: #222120;
+  --card-hover: #2C2A28;
+  --eyebrow-color: rgb(245 243 238 / 0.24);
+  --meta-color: rgb(245 243 238 / 0.55);
+  --link-underline: rgb(245 243 238 / 0.35);
+  --selection-bg: rgba(249, 180, 62, 0.28);
+  --contrib-0: rgba(96, 150, 255, 0.12);
+  --contrib-1: rgba(96, 150, 255, 0.28);
+  --contrib-2: rgba(96, 150, 255, 0.5);
+  --contrib-3: rgba(96, 150, 255, 0.74);
+  --contrib-4: rgba(96, 150, 255, 0.96);
+}
 
 @theme inline {
-  --color-canvas: #fafafa;
-  --color-panel: #F5F5F3;
-  --color-line: rgba(76, 68, 68, 0.12);
-  --color-ink: #0a0a0a;
-  --color-muted: #616161;
-  --color-charcoal: #4C4444;
-  --color-accent: #F9B43E;
-  --color-accent-hover: #E69F26;
-  --color-accent-soft: #FFE0A9;
-  --color-card: #EDEDED; /* neutral card fill */
-  --color-card-hover: #E5E3DF; /* one step down, for hover and press */
+  --color-canvas: var(--canvas);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-charcoal: var(--charcoal);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-card: var(--card);
+  --color-card-hover: var(--card-hover);
   --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: var(--font-geist-mono);
   --font-display: var(--font-sans);
@@ -28,10 +77,6 @@
   --text-meta: 0.75rem; /* 12px — dates, years, tags */
   --text-meta--line-height: 1.4;
   --text-meta--letter-spacing: -0.005em;
-}
-
-:root {
-  color-scheme: light;
 }
 
 * {
@@ -79,7 +124,7 @@ body {
 @media (hover: hover) {
   .link:hover {
     color: var(--color-ink);
-    text-decoration-color: rgb(76 68 68 / 0.35);
+    text-decoration-color: var(--link-underline);
   }
 }
 
@@ -88,7 +133,7 @@ body {
 }
 
 ::selection {
-  background: var(--color-accent-soft);
+  background: var(--selection-bg);
 }
 
 .grain {
@@ -105,16 +150,16 @@ body {
   line-height: var(--text-body--line-height);
   letter-spacing: var(--text-body--letter-spacing);
   font-weight: 400;
-  color: rgb(10 10 10 / 0.2);
+  color: var(--eyebrow-color);
 }
 
-/* Metadata: small, semibold, 60% ink (5.2:1 on the canvas, 5:1 over the dither) */
+/* Metadata: small, semibold, muted ink */
 .meta {
   font-size: var(--text-meta);
   line-height: var(--text-meta--line-height);
   letter-spacing: var(--text-meta--letter-spacing);
   font-weight: 600;
-  color: rgb(10 10 10 / 0.6);
+  color: var(--meta-color);
   font-variant-numeric: tabular-nums;
 }
 

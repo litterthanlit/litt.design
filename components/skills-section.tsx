@@ -106,8 +106,8 @@ export function SkillsSection({ skills }: { skills: Skill[] }) {
                 onClick={() => setOpenSlug(isOpen ? null : skill.slug)}
                 className={`flex min-h-[76px] cursor-pointer flex-col justify-between px-3 py-2.5 text-left transition-colors duration-100 ease-out motion-reduce:transition-none ${
                   isOpen
-                    ? "bg-ink text-accent"
-                    : "bg-accent text-ink hover:bg-ink hover:text-accent active:bg-ink active:text-accent"
+                    ? "bg-[#0a0a0a] text-accent dark:ring-1 dark:ring-inset dark:ring-accent/50"
+                    : "bg-accent text-[#0a0a0a] hover:bg-[#0a0a0a] hover:text-accent active:bg-[#0a0a0a] active:text-accent dark:hover:ring-1 dark:hover:ring-inset dark:hover:ring-accent/50"
                 }`}
               >
                 <span className="text-body leading-[1.2] tracking-[-0.015em] font-normal">

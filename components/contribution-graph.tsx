@@ -1,13 +1,13 @@
 import { HomeRow } from "@/components/home-row";
 import { getContributions } from "@/lib/github-contributions";
 
-// Cobalt blue scale contrasting the warm orange accent
+// Cobalt blue scale contrasting the warm orange accent (adapts in dark mode)
 const LEVEL_COLORS = [
-  "rgba(37,86,204,0.08)",
-  "rgba(37,86,204,0.24)",
-  "rgba(37,86,204,0.46)",
-  "rgba(37,86,204,0.72)",
-  "rgba(37,86,204,0.95)",
+  "var(--contrib-0)",
+  "var(--contrib-1)",
+  "var(--contrib-2)",
+  "var(--contrib-3)",
+  "var(--contrib-4)",
 ];
 
 const MOBILE_WEEKS = 26; // phones show the last ~6 months
