@@ -15,10 +15,6 @@ type ProjectDetailProps = {
 const FRAME = "";
 const PICTURE = "relative aspect-[16/10] overflow-hidden bg-card-hover";
 
-function hostname(url: string) {
-  return new URL(url).hostname.replace(/^www\./, "");
-}
-
 // Laid out in the homepage's rows: a muted label beside a 680px column
 export function ProjectDetail({ project, cover, nextProject, nextCover }: ProjectDetailProps) {
   const facts = [project.category, project.year, project.status].filter(Boolean).join(" · ");
@@ -56,11 +52,11 @@ export function ProjectDetail({ project, cover, nextProject, nextCover }: Projec
               href={project.externalUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-accent px-4 py-2 text-body font-normal text-[#0a0a0a] transition-colors duration-100 ease-out hover:bg-[#0a0a0a] hover:text-accent active:bg-[#0a0a0a] active:text-accent pointer-coarse:min-h-11 motion-reduce:transition-none dark:text-ink dark:hover:ring-1 dark:hover:ring-inset dark:hover:ring-accent/50"
+              className="inline-flex items-center gap-2 bg-[#2556CC] px-4 py-2 text-body font-semibold text-white transition-colors duration-100 ease-out hover:bg-[#0a0a0a] active:bg-[#0a0a0a] pointer-coarse:min-h-11 motion-reduce:transition-none dark:hover:ring-1 dark:hover:ring-inset dark:hover:ring-[#6096FF]/60"
             >
-              <span>Visit {hostname(project.externalUrl)}</span>
+              <span>Visit</span>
               <span aria-hidden="true">↗</span>
-              <span className="sr-only"> (opens in a new tab)</span>
+              <span className="sr-only"> {project.title} (opens in a new tab)</span>
             </a>
           </div>
         )}
