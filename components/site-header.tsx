@@ -27,17 +27,16 @@ export function SiteHeader() {
           onFocus={() => setShowTooltip(true)}
           onBlur={() => setShowTooltip(false)}
         >
-          <Link href="/" transitionTypes={["nav-back"]} aria-label="Home" className="inline-block bg-canvas">
-            {/* Animated AVIF with a WebP fallback, and a still frame under reduced motion */}
+          <Link href="/" transitionTypes={["nav-back"]} aria-label="Home" className="inline-block">
+            {/* Transparent animated WebP, with a still frame under reduced motion */}
             <picture>
               <source media="(prefers-reduced-motion: reduce)" srcSet="/logo-still.webp" />
-              <source type="image/avif" srcSet="/logo.avif" />
               <img
                 src="/logo.webp"
                 alt="litt.design"
                 width={80}
                 height={57}
-                className="w-16 mix-blend-multiply sm:w-20 dark:invert dark:mix-blend-screen"
+                className="w-16 sm:w-20 dark:invert"
                 fetchPriority="high"
               />
             </picture>
