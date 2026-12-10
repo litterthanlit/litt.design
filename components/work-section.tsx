@@ -128,7 +128,7 @@ export function WorkSection({ cards }: { cards: WorkCard[] }) {
           </div>
 
           <Caption card={cards[index]} reduce={reduce}>
-            <p className="meta tabular-nums" aria-live="polite" aria-atomic="true">
+            <p className="meta opacity-50 tabular-nums" aria-live="polite" aria-atomic="true">
               {index + 1} / {cards.length}
             </p>
             <div className="flex gap-2">

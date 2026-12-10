@@ -71,7 +71,7 @@ export function RoundButton({ icon, label, disabled = false, onClick }: RoundBut
       aria-label={label}
       aria-disabled={disabled || undefined}
       onClick={disabled ? undefined : onClick}
-      className={`grid size-9 cursor-pointer place-items-center text-charcoal transition-[color,translate] duration-100 ease-out hover:text-ink aria-disabled:cursor-default aria-disabled:text-charcoal/25 aria-disabled:hover:text-charcoal/25 aria-disabled:active:translate-x-0 pointer-coarse:size-11 motion-reduce:transition-none motion-reduce:active:translate-x-0 ${nudge}`}
+      className={`grid size-9 cursor-pointer place-items-center text-charcoal/50 transition-[color,translate] duration-100 ease-out hover:text-ink aria-disabled:cursor-default aria-disabled:text-charcoal/15 aria-disabled:hover:text-charcoal/15 aria-disabled:active:translate-x-0 pointer-coarse:size-11 motion-reduce:transition-none motion-reduce:active:translate-x-0 ${nudge}`}
     >
       <svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="butt" strokeLinejoin="miter" aria-hidden="true">
         <path d={ICONS[icon]} />
