@@ -49,19 +49,21 @@ export function ProjectDetail({ project, cover, nextProject, nextCover }: Projec
           </div>
         )}
         <p className="max-w-[560px] text-body text-ink">{project.description}</p>
-        <p className="meta mt-2">
-          {facts}
-          {project.externalUrl && (
-            <>
-              {" "}
-              &middot;{" "}
-              <a href={project.externalUrl} target="_blank" rel="noopener noreferrer" className="link">
-                {hostname(project.externalUrl)} <span aria-hidden="true">↗</span>
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            </>
-          )}
-        </p>
+        <p className="meta mt-2">{facts}</p>
+        {project.externalUrl && (
+          <div className="mt-5">
+            <a
+              href={project.externalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-accent px-4 py-2 text-body font-normal text-[#0a0a0a] transition-colors duration-100 ease-out hover:bg-[#0a0a0a] hover:text-accent active:bg-[#0a0a0a] active:text-accent pointer-coarse:min-h-11 motion-reduce:transition-none dark:text-ink dark:hover:ring-1 dark:hover:ring-inset dark:hover:ring-accent/50"
+            >
+              <span>Visit {hostname(project.externalUrl)}</span>
+              <span aria-hidden="true">↗</span>
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
+        )}
       </HomeRow>
 
       {project.storyBlocks.map((block) => (
