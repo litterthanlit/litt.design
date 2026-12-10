@@ -1,15 +1,67 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --canvas: #fafafa;
+  --panel: #F5F5F3;
+  --line: rgba(76, 68, 68, 0.12);
+  --ink: #0a0a0a;
+  --muted: #616161;
+  --charcoal: #4C4444;
+  --accent: #F9B43E;
+  --accent-hover: #E69F26;
+  --accent-soft: #FFE0A9;
+  --card: #EDEDED;
+  --card-hover: #E5E3DF;
+  --eyebrow-color: rgb(10 10 10 / 0.2);
+  --meta-color: rgb(10 10 10 / 0.6);
+  --link-underline: rgb(76 68 68 / 0.35);
+  --selection-bg: #FFE0A9;
+  --contrib-0: rgba(37, 86, 204, 0.08);
+  --contrib-1: rgba(37, 86, 204, 0.24);
+  --contrib-2: rgba(37, 86, 204, 0.46);
+  --contrib-3: rgba(37, 86, 204, 0.72);
+  --contrib-4: rgba(37, 86, 204, 0.95);
+}
+
+.dark {
+  color-scheme: dark;
+  --canvas: #111110;
+  --panel: #1A1918;
+  --line: rgba(245, 243, 238, 0.12);
+  --ink: #F5F3EE;
+  --muted: #9E9B95;
+  --charcoal: #C8C3BC;
+  --accent: #E04F16;
+  --accent-hover: #F05E24;
+  --accent-soft: rgba(224, 79, 22, 0.3);
+  --card: #222120;
+  --card-hover: #2C2A28;
+  --eyebrow-color: rgb(245 243 238 / 0.24);
+  --meta-color: rgb(245 243 238 / 0.55);
+  --link-underline: rgb(245 243 238 / 0.35);
+  --selection-bg: rgba(224, 79, 22, 0.3);
+  --contrib-0: rgba(96, 150, 255, 0.12);
+  --contrib-1: rgba(96, 150, 255, 0.28);
+  --contrib-2: rgba(96, 150, 255, 0.5);
+  --contrib-3: rgba(96, 150, 255, 0.74);
+  --contrib-4: rgba(96, 150, 255, 0.96);
+}
 
 @theme inline {
-  --color-canvas: #fafafa;
-  --color-panel: #f5f5f5;
-  --color-line: rgba(0, 0, 0, 0.08);
-  --color-ink: #0a0a0a;
-  --color-muted: #6b6b6b;
-  --color-accent: #C2FF4D;
-  --color-card: #ededed; /* project card fill at rest */
-  --color-card-hover: #e6e6e6; /* one step down, for hover and press */
-  --font-sans: var(--font-geist-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --color-canvas: var(--canvas);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-charcoal: var(--charcoal);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-card: var(--card);
+  --color-card-hover: var(--card-hover);
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: var(--font-geist-mono);
   --font-display: var(--font-sans);
   --font-body: var(--font-sans);
@@ -27,10 +79,6 @@
   --text-meta--letter-spacing: -0.005em;
 }
 
-:root {
-  color-scheme: light;
-}
-
 * {
   box-sizing: border-box;
 }
@@ -42,22 +90,8 @@ html {
 body {
   min-height: 100vh;
   font-family: var(--font-sans), system-ui, sans-serif;
-  background:
-    radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.03) 1px, transparent 0) 0 0 / 24px 24px,
-    var(--color-canvas);
+  background: var(--color-canvas);
   position: relative;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(ellipse 60% 50% at 20% 10%, rgba(194, 69, 45, 0.06) 0%, transparent 70%),
-    radial-gradient(ellipse 50% 60% at 80% 25%, rgba(25, 86, 219, 0.05) 0%, transparent 70%),
-    radial-gradient(ellipse 60% 40% at 50% 85%, rgba(74, 103, 65, 0.05) 0%, transparent 70%);
-  filter: blur(60px);
 }
 
 /* In the base layer so utility classes (text-muted etc.) can override it */
@@ -69,9 +103,9 @@ body::before {
 
   /* One focus ring everywhere — keyboard only, never on mouse click */
   :where(a, button, [tabindex]):focus-visible {
-    outline: 2px solid var(--color-ink);
+    outline: 2px solid var(--color-charcoal);
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 0;
   }
 }
 
@@ -90,7 +124,7 @@ body::before {
 @media (hover: hover) {
   .link:hover {
     color: var(--color-ink);
-    text-decoration-color: rgb(10 10 10 / 0.3);
+    text-decoration-color: var(--link-underline);
   }
 }
 
@@ -99,7 +133,7 @@ body::before {
 }
 
 ::selection {
-  background: rgba(0, 0, 0, 0.08);
+  background: var(--selection-bg);
 }
 
 .grain {
@@ -110,22 +144,22 @@ body::before {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='%23000000' fill-opacity='0.08'%3E%3Ccircle cx='12' cy='24' r='1'/%3E%3Ccircle cx='42' cy='67' r='1'/%3E%3Ccircle cx='87' cy='16' r='1'/%3E%3Ccircle cx='129' cy='44' r='1'/%3E%3Ccircle cx='145' cy='102' r='1'/%3E%3Ccircle cx='28' cy='134' r='1'/%3E%3Ccircle cx='76' cy='118' r='1'/%3E%3Ccircle cx='112' cy='150' r='1'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-/* Section label: body size, muted, sentence case */
+/* Section label: body size, low-opacity ink, sentence case */
 .eyebrow {
   font-size: var(--text-body);
   line-height: var(--text-body--line-height);
   letter-spacing: var(--text-body--letter-spacing);
   font-weight: 400;
-  color: var(--color-muted);
+  color: var(--eyebrow-color);
 }
 
-/* Metadata: small, semibold, 60% ink (5.2:1 on the canvas, 5:1 over the dither) */
+/* Metadata: small, semibold, muted ink */
 .meta {
   font-size: var(--text-meta);
   line-height: var(--text-meta--line-height);
   letter-spacing: var(--text-meta--letter-spacing);
   font-weight: 600;
-  color: rgb(10 10 10 / 0.6);
+  color: var(--meta-color);
   font-variant-numeric: tabular-nums;
 }
 
@@ -141,14 +175,14 @@ body::before {
 /* --- View Transition Recipes --- */
 
 :root {
-  --duration-exit: 150ms;
-  --duration-enter: 210ms;
-  --duration-move: 400ms;
+  --duration-exit: 120ms;
+  --duration-enter: 160ms;
+  --duration-move: 260ms;
 }
 
 @keyframes fade {
-  from { filter: blur(3px); opacity: 0; }
-  to { filter: blur(0); opacity: 1; }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes slide {
@@ -157,70 +191,66 @@ body::before {
 }
 
 @keyframes slide-y {
-  from { transform: translateY(var(--slide-y-offset, 10px)); }
+  from { transform: translateY(var(--slide-y-offset, 6px)); }
   to { transform: translateY(0); }
 }
 
 /* Fade */
 ::view-transition-old(.fade-out) {
-  animation: var(--duration-exit) ease-in fade reverse;
+  animation: var(--duration-exit) cubic-bezier(0.2, 0, 0, 1) fade reverse;
 }
 ::view-transition-new(.fade-in) {
-  animation: var(--duration-enter) ease-out var(--duration-exit) both fade;
+  animation: var(--duration-enter) cubic-bezier(0.2, 0, 0, 1) var(--duration-exit) both fade;
 }
 
 /* Slide vertical */
 ::view-transition-old(.slide-down) {
   animation:
-    var(--duration-exit) ease-out both fade reverse,
-    var(--duration-exit) ease-out both slide-y reverse;
+    var(--duration-exit) cubic-bezier(0.2, 0, 0, 1) both fade reverse,
+    var(--duration-exit) cubic-bezier(0.2, 0, 0, 1) both slide-y reverse;
 }
 ::view-transition-new(.slide-up) {
   animation:
-    var(--duration-enter) ease-in var(--duration-exit) both fade,
-    var(--duration-move) ease-in both slide-y;
+    var(--duration-enter) cubic-bezier(0.2, 0, 0, 1) var(--duration-exit) both fade,
+    var(--duration-move) cubic-bezier(0.16, 1, 0.3, 1) both slide-y;
 }
 
 /* Directional navigation */
 ::view-transition-old(.nav-forward) {
-  --slide-offset: -60px;
+  --slide-offset: -36px;
   animation:
-    var(--duration-exit) ease-in both fade reverse,
-    var(--duration-move) ease-in-out both slide reverse;
+    var(--duration-exit) cubic-bezier(0.2, 0, 0, 1) both fade reverse,
+    var(--duration-move) cubic-bezier(0.16, 1, 0.3, 1) both slide reverse;
 }
 ::view-transition-new(.nav-forward) {
-  --slide-offset: 60px;
+  --slide-offset: 36px;
   animation:
-    var(--duration-enter) ease-out var(--duration-exit) both fade,
-    var(--duration-move) ease-in-out both slide;
+    var(--duration-enter) cubic-bezier(0.2, 0, 0, 1) var(--duration-exit) both fade,
+    var(--duration-move) cubic-bezier(0.16, 1, 0.3, 1) both slide;
 }
 ::view-transition-old(.nav-back) {
-  --slide-offset: 60px;
+  --slide-offset: 36px;
   animation:
-    var(--duration-exit) ease-in both fade reverse,
-    var(--duration-move) ease-in-out both slide reverse;
+    var(--duration-exit) cubic-bezier(0.2, 0, 0, 1) both fade reverse,
+    var(--duration-move) cubic-bezier(0.16, 1, 0.3, 1) both slide reverse;
 }
 ::view-transition-new(.nav-back) {
-  --slide-offset: -60px;
+  --slide-offset: -36px;
   animation:
-    var(--duration-enter) ease-out var(--duration-exit) both fade,
-    var(--duration-move) ease-in-out both slide;
+    var(--duration-enter) cubic-bezier(0.2, 0, 0, 1) var(--duration-exit) both fade,
+    var(--duration-move) cubic-bezier(0.16, 1, 0.3, 1) both slide;
 }
 
 /* Shared element morph */
 ::view-transition-group(.morph) {
   animation-duration: var(--duration-move);
-}
-::view-transition-image-pair(.morph) {
-  animation-name: via-blur;
-}
-@keyframes via-blur {
-  30% { filter: blur(3px); }
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Text morph (avoids raster scaling artifacts) */
 ::view-transition-group(.text-morph) {
   animation-duration: var(--duration-move);
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 ::view-transition-old(.text-morph) {
   display: none;
@@ -260,26 +290,28 @@ body::before {
    The fades start at 0.01, not 0. Chrome skips opacity:0 content when timing
    the largest paint, which pushed LCP from 0.4s to 2.3s on a throttled phone. */
 .reveal-in {
-  animation: reveal-in 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: reveal-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes reveal-in {
   from {
     opacity: 0.01;
-    translate: 0 12px;
-    filter: blur(4px);
+    translate: 0 6px;
   }
 }
 
 .reveal-in-scale {
-  animation: reveal-in-scale 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: reveal-in-scale 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes reveal-in-scale {
   from {
     opacity: 0.01;
-    scale: 0.9;
-    filter: blur(8px);
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
   }
 }
 
@@ -292,13 +324,13 @@ body::before {
 
 /* Graffiti toolbar: rises in once the first stroke lands */
 .graffiti-toolbar {
-  animation: graffiti-in 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: graffiti-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @keyframes graffiti-in {
   from {
     opacity: 0;
-    translate: 0 8px;
+    translate: 0 4px;
   }
 }
 

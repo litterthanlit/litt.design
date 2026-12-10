@@ -169,11 +169,10 @@ export function DitherBackground() {
   return (
     <canvas
       ref={canvasRef}
-      className="pointer-events-none fixed inset-0 z-0"
+      className="pointer-events-none fixed inset-0 z-0 opacity-35 dark:opacity-15"
       style={{
         width: "100vw",
         height: "100vh",
-        opacity: 0.35,
         imageRendering: "pixelated",
       }}
       aria-hidden="true"

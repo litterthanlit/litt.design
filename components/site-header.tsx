@@ -8,6 +8,15 @@ export function SiteHeader() {
   const [showTooltip, setShowTooltip] = useState(false);
   const reduceMotion = useReducedMotion();
 
+  function toggleTheme() {
+    const root = document.documentElement;
+    const nextDark = !root.classList.contains("dark");
+    root.classList.toggle("dark", nextDark);
+    try {
+      localStorage.setItem("theme", nextDark ? "dark" : "light");
+    } catch {}
+  }
+
   return (
     <header className="relative z-50" style={{ viewTransitionName: "site-header" }}>
       <div className="section-shell flex items-center justify-between py-5">
@@ -18,7 +27,7 @@ export function SiteHeader() {
           onFocus={() => setShowTooltip(true)}
           onBlur={() => setShowTooltip(false)}
         >
-          <Link href="/" transitionTypes={["nav-back"]} aria-label="Home">
+          <Link href="/" transitionTypes={["nav-back"]} aria-label="Home" className="inline-block bg-canvas">
             {/* Animated AVIF with a WebP fallback, and a still frame under reduced motion */}
             <picture>
               <source media="(prefers-reduced-motion: reduce)" srcSet="/logo-still.webp" />
@@ -28,7 +37,7 @@ export function SiteHeader() {
                 alt="litt.design"
                 width={80}
                 height={57}
-                className="w-16 sm:w-20"
+                className="w-16 mix-blend-multiply sm:w-20 dark:invert dark:mix-blend-screen"
                 fetchPriority="high"
               />
             </picture>
@@ -37,19 +46,11 @@ export function SiteHeader() {
           <AnimatePresence>
             {showTooltip && (
               <motion.span
-                className="absolute left-full top-1/2 ml-3 whitespace-nowrap rounded-full border border-[rgba(0,0,0,0.08)] bg-white px-3.5 py-1.5 text-[12px] text-[#0a0a0a]"
-                initial={
-                  reduceMotion
-                    ? { opacity: 0 }
-                    : { opacity: 0, x: -6, scale: 0.96, filter: "blur(4px)" }
-                }
-                animate={{ opacity: 1, x: 0, scale: 1, filter: "blur(0px)" }}
-                exit={
-                  reduceMotion
-                    ? { opacity: 0 }
-                    : { opacity: 0, x: -4, scale: 0.97, filter: "blur(2px)" }
-                }
-                transition={{ type: "spring", stiffness: 300, damping: 25 }}
+                className="absolute left-full top-1/2 ml-3 -translate-y-1/2 whitespace-nowrap border border-line bg-canvas px-3 py-1 text-[12px] text-ink"
+                initial={reduceMotion ? { opacity: 0 } : { opacity: 0, x: -4 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={reduceMotion ? { opacity: 0 } : { opacity: 0, x: -2 }}
+                transition={{ duration: reduceMotion ? 0 : 0.14, ease: [0.16, 1, 0.3, 1] }}
               >
                 frame by frame
               </motion.span>
@@ -68,6 +69,18 @@ export function SiteHeader() {
           <a href="/systems/" className="link text-body">
             Systems
           </a>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label="Toggle dark mode"
+            title="Toggle dark mode"
+            className="grid size-7 cursor-pointer place-items-center text-muted transition-colors duration-100 ease-out hover:text-ink pointer-coarse:size-11 motion-reduce:transition-none"
+          >
+            <svg viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true">
+              <rect x="0.75" y="0.75" width="10.5" height="10.5" stroke="currentColor" strokeWidth="1.5" />
+              <rect x="1" y="1" width="5" height="10" fill="currentColor" className="dark:translate-x-[5px]" />
+            </svg>
+          </button>
         </nav>
       </div>
     </header>

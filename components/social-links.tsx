@@ -31,7 +31,7 @@ export function SocialLinks({ socialLinks, contactEmail }: SocialLinksProps) {
               aria-label={mark ? `${link.label} (opens in a new tab)` : undefined}
               className={
                 mark
-                  ? "grid size-11 place-items-center rounded-full text-muted transition-[background-color,color] duration-100 ease-out hover:bg-ink/6 hover:text-ink pointer-coarse:active:bg-ink/6 pointer-coarse:active:text-ink motion-reduce:transition-none"
+                  ? "grid size-11 place-items-center text-muted transition-[background-color,color] duration-100 ease-out hover:bg-charcoal/8 hover:text-ink pointer-coarse:active:bg-charcoal/8 pointer-coarse:active:text-ink motion-reduce:transition-none"
                   : "link mx-3.5 text-body"
               }
             >
