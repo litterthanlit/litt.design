@@ -38,6 +38,9 @@ const THEME_INIT = `
     var t = localStorage.getItem('theme');
     var dark = t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches);
     if (dark) document.documentElement.classList.add('dark');
+    if (sessionStorage.getItem('litt:intro-seen') === '1' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.dataset.introDone = '1';
+    }
   } catch (e) {}
 })();
 `;

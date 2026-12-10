@@ -338,4 +338,11 @@ body {
   .graffiti-toolbar {
     animation: none;
   }
+  .entrance-reel {
+    display: none;
+  }
+}
+
+[data-intro-done="1"] .entrance-reel {
+  display: none;
 }

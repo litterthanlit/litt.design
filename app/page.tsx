@@ -5,6 +5,7 @@ import { ThankYouOrb } from "@/components/footer";
 import { HomeRow } from "@/components/home-row";
 import { IntroSection } from "@/components/intro-section";
 import { SocialLinks } from "@/components/social-links";
+import { EntranceReel } from "@/components/entrance-reel";
 import { DirectionalTransition } from "@/components/view-transitions";
 import { skills } from "@/data/skills";
 import { workCards } from "@/data/work";
@@ -19,6 +20,7 @@ export default function HomePage() {
 
   return (
     <DirectionalTransition>
+      <EntranceReel />
       <main>
         <IntroSection />
 
