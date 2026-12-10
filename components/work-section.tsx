@@ -159,9 +159,6 @@ function Caption({ card, reduce, children }: { card: WorkCard; reduce: boolean; 
           >
             <h3 className="text-body font-medium text-ink">{card.title}</h3>
             <p className="mt-1 text-body text-ink/60">{card.summary}</p>
-            <p className="meta mt-3">
-              {card.category} · {card.year}
-            </p>
           </motion.div>
         </AnimatePresence>
       </div>
