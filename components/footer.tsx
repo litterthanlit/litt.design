@@ -237,9 +237,8 @@ export function ThankYouOrb() {
       const updateGlow = now - lastGlow > 66;
       if (updateGlow) lastGlow = now;
 
-      // Text: white with a glow matching the current palette
+      // Text glow matches the current palette
       if (updateGlow && textRef.current) {
-        textRef.current.style.color = `rgba(255,255,255,0.95)`;
         textRef.current.style.textShadow = `0 0 20px rgba(${glow[0]},${glow[1]},${glow[2]},0.6), 0 0 40px rgba(${glow[0]},${glow[1]},${glow[2]},0.3)`;
       }
 
@@ -398,8 +397,7 @@ export function ThankYouOrb() {
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
           <p
             ref={textRef}
-            className="pl-4 text-[16px] font-medium leading-[1.5] tracking-[-0.01em] md:text-[18px]"
-            style={{ color: "rgba(255,255,255,0.95)" }}
+            className="pl-4 text-[16px] font-medium leading-[1.5] tracking-[-0.01em] text-ink md:text-[18px]"
           >
             thank you
             <br />

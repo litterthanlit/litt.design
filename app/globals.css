@@ -14,7 +14,7 @@
   --accent-soft: #FFE0A9;
   --card: #EDEDED;
   --card-hover: #E5E3DF;
-  --eyebrow-color: rgb(10 10 10 / 0.2);
+  --eyebrow-color: rgb(10 10 10 / 0.6);
   --meta-color: rgb(10 10 10 / 0.6);
   --link-underline: rgb(76 68 68 / 0.35);
   --selection-bg: #FFE0A9;
@@ -38,7 +38,7 @@
   --accent-soft: rgba(224, 79, 22, 0.3);
   --card: #222120;
   --card-hover: #2C2A28;
-  --eyebrow-color: rgb(245 243 238 / 0.24);
+  --eyebrow-color: rgb(245 243 238 / 0.55);
   --meta-color: rgb(245 243 238 / 0.55);
   --link-underline: rgb(245 243 238 / 0.35);
   --selection-bg: rgba(224, 79, 22, 0.3);
@@ -144,7 +144,7 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='%23000000' fill-opacity='0.08'%3E%3Ccircle cx='12' cy='24' r='1'/%3E%3Ccircle cx='42' cy='67' r='1'/%3E%3Ccircle cx='87' cy='16' r='1'/%3E%3Ccircle cx='129' cy='44' r='1'/%3E%3Ccircle cx='145' cy='102' r='1'/%3E%3Ccircle cx='28' cy='134' r='1'/%3E%3Ccircle cx='76' cy='118' r='1'/%3E%3Ccircle cx='112' cy='150' r='1'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-/* Section label: body size, low-opacity ink, sentence case */
+/* Section label: body size, muted ink, sentence case */
 .eyebrow {
   font-size: var(--text-body);
   line-height: var(--text-body--line-height);
