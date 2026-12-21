@@ -26,11 +26,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return {};
   }
 
-  const image = workSlugs.includes(project.slug)
+  const cover = coverFor(project.slug);
+  const image = cover
     ? {
-        url: coverFor(project.slug),
-        width: 1600,
-        height: 1000,
+        url: cover.src,
+        width: cover.width,
+        height: cover.height,
         alt: `${project.title} — ${project.oneLineOutcome}`,
       }
     : OG_IMAGE;
@@ -64,11 +65,10 @@ export default async function ProjectPage({ params }: PageProps) {
   // A project that isn't on the homepage leads to its first.
   const nextSlug = workSlugs[(workSlugs.indexOf(project.slug) + 1) % workSlugs.length];
   const nextProject = getProject(nextSlug) ?? project;
-  const cover = workSlugs.includes(project.slug) ? coverFor(project.slug) : undefined;
 
   return (
     <DirectionalTransition>
-      <ProjectDetail project={project} cover={cover} nextProject={nextProject} nextCover={coverFor(nextProject.slug)} />
+      <ProjectDetail project={project} cover={coverFor(project.slug)} nextProject={nextProject} nextCover={coverFor(nextProject.slug)} />
     </DirectionalTransition>
   );
 }
