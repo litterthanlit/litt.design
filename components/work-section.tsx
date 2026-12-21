@@ -119,7 +119,7 @@ export function WorkSection({ cards }: { cards: WorkCard[] }) {
                       transition={reduce ? { duration: 0 } : SPRING}
                       onClickCapture={(event) => onPictureClick(event, i)}
                     >
-                      <Picture card={card} />
+                      <Picture card={card} first={i === 0} />
                     </motion.div>
                   </Slide>
                 ))}
@@ -168,12 +168,21 @@ function Caption({ card, reduce, children }: { card: WorkCard; reduce: boolean; 
 }
 
 // The picture in its grey frame, linking to the project: <Link> inside this app,
-// a plain <a> to /art
-function Picture({ card }: { card: WorkCard }) {
+// a plain <a> to /art. The first is on the first screen, so it loads ahead of the rest.
+function Picture({ card, first }: { card: WorkCard; first: boolean }) {
   const frame = "group block h-full focus-visible:outline-offset-4";
   const image = (
     <div className="relative aspect-[16/10] overflow-hidden bg-card-hover">
-      <Image src={card.cover} alt={card.alt} fill sizes="(min-width: 1024px) 460px, 80vw" draggable={false} className="object-cover" />
+      <Image
+        src={card.cover}
+        alt={card.alt}
+        fill
+        sizes="(min-width: 1024px) 460px, 80vw"
+        loading={first ? "eager" : "lazy"}
+        fetchPriority={first ? "high" : "auto"}
+        draggable={false}
+        className="object-cover"
+      />
     </div>
   );
   return card.sameApp ? (

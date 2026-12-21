@@ -37,7 +37,6 @@ export function SiteHeader() {
                 width={80}
                 height={57}
                 className="w-16 sm:w-20 dark:invert"
-                fetchPriority="high"
               />
             </picture>
           </Link>

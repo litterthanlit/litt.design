@@ -37,16 +37,19 @@ type SlideProps = {
 };
 
 // The server renders the hidden first frame without knowing the motion setting,
-// so CSS shows a slide at once under reduced motion, before it scrolls into view
+// so CSS shows a slide at once under reduced motion, before it scrolls into view.
+// The first slide is on the first screen, so it reveals in CSS like the rows
+// above it and paints before JS loads.
 export function Slide({ index, count, className = "", ...rest }: SlideProps) {
   const reduce = useReducedMotion();
+  const first = index === 0;
   return (
     <motion.div
       role="group"
       aria-roledescription="slide"
       aria-label={`${index + 1} of ${count}`}
-      className={`motion-reduce:opacity-100! motion-reduce:transform-none! ${className}`}
-      variants={entrance}
+      className={`${first ? "reveal-in [animation-delay:240ms]" : "motion-reduce:opacity-100! motion-reduce:transform-none!"} ${className}`}
+      variants={first ? undefined : entrance}
       transition={reduce ? { duration: 0 } : { duration: 0.24, ease: [0.16, 1, 0.3, 1], delay: index * 0.03 }}
       {...rest}
     />
