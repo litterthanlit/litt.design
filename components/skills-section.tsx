@@ -91,7 +91,7 @@ export function SkillsSection({ skills }: { skills: Skill[] }) {
   const activeSkill = skills.find((s) => s.slug === openSlug) ?? null;
 
   return (
-    <HomeRow id="skills" label="Skills">
+    <HomeRow id="skills" label="Agent skills">
       <div className="max-w-[540px]">
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
           {skills.map((skill) => {
