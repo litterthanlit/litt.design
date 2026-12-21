@@ -1,8 +1,16 @@
 import Image, { type ImageProps } from "next/image";
 import Link from "next/link";
+import type { ComponentType } from "react";
 import { HomeRow } from "@/components/home-row";
 import { Reveal } from "@/components/reveal";
+import { WavrVisual } from "@/components/wavr-visual";
 import type { WorkCard } from "@/data/work";
+
+// The projects whose picture moves, by card key. Each one draws over its cover,
+// and starts from it.
+const VISUALS: Partial<Record<WorkCard["key"], ComponentType>> = {
+  wavr: WavrVisual,
+};
 
 // A pair, then one wide project, and so on. A project left without a partner goes wide.
 const isWide = (index: number, count: number) => index % 3 === 2 || (index % 3 === 0 && index === count - 1);
@@ -41,6 +49,7 @@ export function WorkSection({ cards }: { cards: WorkCard[] }) {
 // app, a plain <a> to /art
 function WorkLink({ card, wide, ...image }: { card: WorkCard; wide: boolean } & Pick<ImageProps, "loading" | "fetchPriority">) {
   const className = "group block focus-visible:outline-offset-4";
+  const Visual = VISUALS[card.key];
   const content = (
     <>
       {/* The hairline keeps dark covers from melting into the dark canvas. The picture
@@ -54,6 +63,7 @@ function WorkLink({ card, wide, ...image }: { card: WorkCard; wide: boolean } & 
           className="-z-1 object-cover"
           {...image}
         />
+        {Visual && <Visual />}
       </div>
       <div className={`mt-4 grid gap-x-6 gap-y-1 ${wide ? "sm:grid-cols-2" : ""}`}>
         <h3 className="text-body font-medium text-ink">

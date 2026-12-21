@@ -12,12 +12,13 @@
 //   node scripts/covers/build.mjs wavr       one scene
 //   node scripts/covers/build.mjs --fresh    recapture the sources first
 //
-// Needs Playwright with Chromium (npx playwright install chromium). Wavr draws
-// with WebGL, which headless Chromium runs on its software renderer only when allowed.
+// Needs Playwright with Chromium (npx playwright install chromium) and Node 22.13
+// or newer. Wavr draws with WebGL, which headless Chromium runs on its software
+// renderer only when allowed.
 
 import fs from "node:fs";
 import path from "node:path";
-import { createRequire } from "node:module";
+import { createRequire, stripTypeScriptTypes } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -102,20 +103,26 @@ const littWorksOrb = (shape) =>
     locate: (p) => p.locator("body"),
   });
 
-// Wavr's editor draws a look on a canvas the size of the window, less its 420px
-// panel and 84px of bars, so this window gives a 16:10 canvas at more than the
-// cover's 2x size. Under reduced motion the editor opens paused, which keeps
-// the frame still and the slow-frame notice off the canvas.
-const wavrLook = (look) =>
-  shoot("https://wavr-v1.vercel.app/editor", {
-    scale: 1,
-    viewport: { width: 2600, height: 1446 },
-    prepare: async (p) => {
-      await p.locator("button", { hasText: "Skip" }).click();
-      await p.locator(`button[aria-label="${look}"]`).click();
-    },
-    locate: (p) => p.locator("canvas").first(),
-  });
+// Wavr's light, drawn by the same code as the homepage's live version, at the
+// moment that version starts from
+const wavrLight = async (browser) => {
+  const page = await browser.newPage({ viewport: { width: SHAPES.landscape.w, height: SHAPES.landscape.h }, deviceScaleFactor: 2 });
+  try {
+    await page.setContent(`<style>body{margin:0}canvas{display:block;width:100vw;height:100vh}</style><canvas width="${SHAPES.landscape.w * 2}" height="${SHAPES.landscape.h * 2}"></canvas>`);
+    const light = stripTypeScriptTypes(fs.readFileSync(path.join(ROOT, "lib/wavr-light.ts"), "utf8"));
+    await page.addScriptTag({
+      type: "module",
+      content: `${light}
+        const draw = createWavrLight(document.querySelector("canvas").getContext("webgl2", { antialias: false, preserveDrawingBuffer: true }));
+        const wait = () => draw(START_SECONDS) ? (window.drawn = true) : requestAnimationFrame(wait);
+        wait();`,
+    });
+    await page.waitForFunction(() => window.drawn);
+    return await page.screenshot();
+  } finally {
+    await page.close();
+  }
+};
 
 const SOURCES = {
   ...Object.fromEntries(Object.keys(SHAPES).map((shape) => [`litt-works-${shape}.png`, littWorksOrb(shape)])),
@@ -128,7 +135,7 @@ const SOURCES = {
     css: "html,body{background:transparent!important}article.group div.absolute.inset-0{display:none!important}article.group div.max-w-\\[240px\\]{background:#0b0b10!important;padding:12px!important;max-width:264px!important;border-radius:8px!important}",
     locate: (p) => p.locator("article.group").nth(1).locator("div.max-w-\\[240px\\]"),
   }),
-  "wavr-horizon-glow.png": wavrLook("Horizon Glow"),
+  "wavr-light.png": wavrLight,
   ...Object.fromEntries(VYO_POSTERS.map(({ file }) => [file, download(`${VYO}/assets/img/${file}`)])),
   // A component as its wall tile draws it, without most of the tile's air. A tile mounts its component once it scrolls into view.
   ...Object.fromEntries(
@@ -176,10 +183,10 @@ const SCENES = {
   },
   vyo: { html: vyo, sources: VYO_POSTERS.map((p) => p.file) },
   "litt-md": { html: littWall, sources: LITT_TILES.map((id) => `litt-${id}.png`) },
-  // One look, edge to edge: the horizon of light Wavr draws on its canvas
+  // One look, edge to edge. The homepage animates it.
   wavr: {
-    ground: "#05060c",
-    shapes: { landscape: [fullBleed("wavr-horizon-glow.png")] },
+    ground: "#050308",
+    shapes: { landscape: [fullBleed("wavr-light.png")] },
   },
   "litt-works": {
     ground: "#f4f2ee",
