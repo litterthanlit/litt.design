@@ -1,6 +1,6 @@
 import { projects } from "@/data/projects";
 
-// The homepage project list, in slider order. Reorder, add or remove
+// The homepage project list, in order. Reorder, add or remove
 // lines here to change what shows up and in which order.
 export type WorkItem =
   // A project from data/projects.ts (links to its /work/<slug> page)
@@ -17,8 +17,7 @@ export const workList: WorkItem[] = [
   { type: "art", href: "/art" },
 ];
 
-// Everything a card needs. Plain data, so the server page can hand it to the
-// client slider.
+// Everything a project on the homepage needs
 export type WorkCard = {
   key: string;
   title: string;
@@ -29,15 +28,14 @@ export type WorkCard = {
   href: string;
   // /art is a separate app on this domain, so it takes a plain <a>, not <Link>
   sameApp: boolean;
-  alt: string;
   // Made by scripts/covers/build.mjs
   cover: string;
 };
 
 export const coverFor = (slug: string) => `/previews/covers/${slug}-landscape.jpg`;
 
-// The projects in the slider, in its order. Covers exist for these.
-export const sliderSlugs = workList.flatMap((item) => (item.type === "project" ? [item.slug] : []));
+// The projects on the homepage, in its order. Covers exist for these.
+export const workSlugs = workList.flatMap((item) => (item.type === "project" ? [item.slug] : []));
 
 export function workCards(items: WorkItem[] = workList): WorkCard[] {
   return items.flatMap((item): WorkCard[] => {
@@ -51,7 +49,6 @@ export function workCards(items: WorkItem[] = workList): WorkCard[] {
           summary: "Abstract digital art: prints, visual experiments and long-form pieces.",
           href: item.href,
           sameApp: false,
-          alt: "litt.works gallery in Orb view — artworks arranged on a slowly drifting sphere",
           cover: coverFor("litt-works"),
         },
       ];
@@ -67,7 +64,6 @@ export function workCards(items: WorkItem[] = workList): WorkCard[] {
         summary: project.oneLineOutcome,
         href: `/work/${project.slug}`,
         sameApp: true,
-        alt: `${project.title} — ${project.oneLineOutcome}`,
         cover: coverFor(project.slug),
       },
     ];

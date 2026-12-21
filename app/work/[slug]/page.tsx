@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { ProjectDetail } from "@/components/project-detail";
 import { DirectionalTransition } from "@/components/view-transitions";
 import { projects } from "@/data/projects";
-import { coverFor, sliderSlugs } from "@/data/work";
+import { coverFor, workSlugs } from "@/data/work";
 import { OG_IMAGE } from "@/data/site";
 
 type PageProps = {
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return {};
   }
 
-  const image = sliderSlugs.includes(project.slug)
+  const image = workSlugs.includes(project.slug)
     ? {
         url: coverFor(project.slug),
         width: 1600,
@@ -60,11 +60,11 @@ export default async function ProjectPage({ params }: PageProps) {
     notFound();
   }
 
-  // Next follows the homepage slider, so it always leads to a project with a cover.
-  // A project outside the slider leads to the slider's first.
-  const nextSlug = sliderSlugs[(sliderSlugs.indexOf(project.slug) + 1) % sliderSlugs.length];
+  // Next follows the homepage order, so it always leads to a project with a cover.
+  // A project that isn't on the homepage leads to its first.
+  const nextSlug = workSlugs[(workSlugs.indexOf(project.slug) + 1) % workSlugs.length];
   const nextProject = getProject(nextSlug) ?? project;
-  const cover = sliderSlugs.includes(project.slug) ? coverFor(project.slug) : undefined;
+  const cover = workSlugs.includes(project.slug) ? coverFor(project.slug) : undefined;
 
   return (
     <DirectionalTransition>
