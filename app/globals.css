@@ -12,6 +12,8 @@
   --accent: #F9B43E;
   --accent-hover: #E69F26;
   --accent-soft: #FFE0A9;
+  --accent-fill: #F9B43E;
+  --on-accent-fill: #0a0a0a;
   --card: #EDEDED;
   --card-hover: #E5E3DF;
   --eyebrow-color: rgb(10 10 10 / 0.6);
@@ -36,6 +38,9 @@
   --accent: #E04F16;
   --accent-hover: #F05E24;
   --accent-soft: rgba(224, 79, 22, 0.3);
+  /* A touch deeper than the accent, so white text on it reads at 4.5:1 */
+  --accent-fill: #D24510;
+  --on-accent-fill: #ffffff;
   --card: #222120;
   --card-hover: #2C2A28;
   --eyebrow-color: rgb(245 243 238 / 0.55);
@@ -59,6 +64,8 @@
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-soft: var(--accent-soft);
+  --color-accent-fill: var(--accent-fill);
+  --color-on-accent-fill: var(--on-accent-fill);
   --color-card: var(--card);
   --color-card-hover: var(--card-hover);
   --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
