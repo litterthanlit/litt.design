@@ -1,10 +1,10 @@
 import { WorkSection } from "@/components/work-section";
 import { SkillsSection } from "@/components/skills-section";
 import { ContributionGraph } from "@/components/contribution-graph";
-import { ThankYouOrb } from "@/components/footer";
 import { HomeRow } from "@/components/home-row";
 import { IntroSection } from "@/components/intro-section";
 import { SocialLinks } from "@/components/social-links";
+import { ThankYou } from "@/components/thank-you";
 import { DirectionalTransition } from "@/components/view-transitions";
 import { skills } from "@/data/skills";
 import { workCards } from "@/data/work";
@@ -52,7 +52,7 @@ export default function HomePage() {
           <SocialLinks socialLinks={socialLinks} contactEmail={contactEmail} />
         </HomeRow>
 
-        <ThankYouOrb />
+        <ThankYou />
       </main>
     </DirectionalTransition>
   );
