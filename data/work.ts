@@ -11,8 +11,8 @@ export type WorkItem =
 export const workList: WorkItem[] = [
   { type: "project", slug: "hypher" },
   { type: "project", slug: "wavr" },
-  { type: "project", slug: "studio-os" },
   { type: "project", slug: "vyo" },
+  { type: "project", slug: "studio-os" },
   { type: "project", slug: "litt-md" },
   { type: "art", href: "/art" },
 ];

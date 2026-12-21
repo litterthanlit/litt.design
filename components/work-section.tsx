@@ -1,11 +1,11 @@
-import Image from "next/image";
+import Image, { type ImageProps } from "next/image";
 import Link from "next/link";
 import { HomeRow } from "@/components/home-row";
 import { Reveal } from "@/components/reveal";
 import type { WorkCard } from "@/data/work";
 
-// One wide project, then a pair, and so on. A project left without a partner goes wide.
-const isWide = (index: number, count: number) => index % 3 === 0 || (index % 3 === 1 && index === count - 1);
+// A pair, then one wide project, and so on. A project left without a partner goes wide.
+const isWide = (index: number, count: number) => index % 3 === 2 || (index % 3 === 0 && index === count - 1);
 
 // The widths the layout gives a picture: the content column, or half of it
 const WIDE_SIZES = "(min-width: 1200px) 984px, (min-width: 768px) calc(100vw - 184px), calc(100vw - 40px)";
@@ -19,10 +19,10 @@ export function WorkSection({ cards }: { cards: WorkCard[] }) {
           const wide = isWide(i, cards.length);
           return (
             <li key={card.key} className={wide ? "sm:col-span-2" : undefined}>
-              {/* The first project is on the first screen, so it reveals in CSS and paints before JS loads */}
-              {i === 0 ? (
-                <div className="reveal-in [animation-delay:240ms]">
-                  <WorkLink card={card} wide={wide} first />
+              {/* The first pair is on the first screen, so it reveals in CSS and paints before JS loads */}
+              {i < 2 ? (
+                <div className={`reveal-in ${i === 0 ? "[animation-delay:240ms]" : "[animation-delay:300ms]"}`}>
+                  <WorkLink card={card} wide={wide} loading="eager" fetchPriority={i === 0 ? "high" : "auto"} />
                 </div>
               ) : (
                 <Reveal blur={0}>
@@ -39,7 +39,7 @@ export function WorkSection({ cards }: { cards: WorkCard[] }) {
 
 // The picture with its name and line under it, all one link: <Link> inside this
 // app, a plain <a> to /art
-function WorkLink({ card, wide, first = false }: { card: WorkCard; wide: boolean; first?: boolean }) {
+function WorkLink({ card, wide, ...image }: { card: WorkCard; wide: boolean } & Pick<ImageProps, "loading" | "fetchPriority">) {
   const className = "group block focus-visible:outline-offset-4";
   const content = (
     <>
@@ -51,9 +51,8 @@ function WorkLink({ card, wide, first = false }: { card: WorkCard; wide: boolean
           alt=""
           fill
           sizes={wide ? WIDE_SIZES : HALF_SIZES}
-          loading={first ? "eager" : "lazy"}
-          fetchPriority={first ? "high" : "auto"}
           className="-z-1 object-cover"
+          {...image}
         />
       </div>
       <div className={`mt-4 grid gap-x-6 gap-y-1 ${wide ? "sm:grid-cols-2" : ""}`}>
