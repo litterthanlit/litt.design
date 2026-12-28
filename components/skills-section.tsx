@@ -91,7 +91,7 @@ export function SkillsSection({ skills }: { skills: Skill[] }) {
   const activeSkill = skills.find((s) => s.slug === openSlug) ?? null;
 
   return (
-    <HomeRow id="skills" label="Skills">
+    <HomeRow id="skills" label="Agent skills">
       <div className="max-w-[540px]">
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
           {skills.map((skill) => {
@@ -107,7 +107,7 @@ export function SkillsSection({ skills }: { skills: Skill[] }) {
                 className={`flex min-h-[76px] cursor-pointer flex-col justify-between px-3 py-2.5 text-left transition-colors duration-100 ease-out motion-reduce:transition-none ${
                   isOpen
                     ? "bg-[#0a0a0a] text-accent dark:ring-1 dark:ring-inset dark:ring-accent/50"
-                    : "bg-accent text-[#0a0a0a] dark:text-ink hover:bg-[#0a0a0a] hover:text-accent active:bg-[#0a0a0a] active:text-accent dark:hover:ring-1 dark:hover:ring-inset dark:hover:ring-accent/50"
+                    : "bg-accent-fill text-on-accent-fill hover:bg-[#0a0a0a] hover:text-accent active:bg-[#0a0a0a] active:text-accent dark:hover:ring-1 dark:hover:ring-inset dark:hover:ring-accent/50"
                 }`}
               >
                 <span className="text-body leading-[1.2] tracking-[-0.015em] font-normal">

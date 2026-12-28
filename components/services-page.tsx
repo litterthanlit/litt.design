@@ -14,7 +14,7 @@ function BookCallLink() {
       href={BOOKING_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className="group inline-flex items-center gap-1.5 rounded-full border border-[rgba(0,0,0,0.12)] px-4 py-2 text-body font-medium text-ink transition-[background-color,border-color,scale] duration-150 ease-out hover:border-[rgba(0,0,0,0.24)] hover:bg-[rgba(0,0,0,0.03)] active:scale-[0.97] motion-reduce:active:scale-100"
+      className="group inline-flex items-center gap-1.5 rounded-full border border-line px-4 py-2 text-body font-medium text-ink transition-[background-color,border-color,scale] duration-150 ease-out hover:border-ink/25 hover:bg-ink/3 active:scale-[0.97] motion-reduce:active:scale-100"
     >
       Book a 15-min call
       <span
@@ -53,7 +53,7 @@ export function ServicesPage() {
             <Reveal key={offer.name} delay={0.04 + index * 0.04}>
               <article
                 id={offer.name.toLowerCase().replaceAll(" ", "-")}
-                className="scroll-mt-8 border-t border-[rgba(0,0,0,0.06)] py-6"
+                className="scroll-mt-8 border-t border-line py-6"
               >
                 <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
                   <h3 className="text-body font-medium text-ink">{offer.name}</h3>
@@ -107,7 +107,7 @@ export function ServicesPage() {
             Not sure yet? Start with a{" "}
             <a
               href="#taste-audit"
-              className="text-ink underline decoration-[rgb(10_10_10/0.3)] underline-offset-4 transition-[text-decoration-color] duration-150 ease-out hover:decoration-[rgb(10_10_10/0.8)]"
+              className="text-ink underline decoration-ink/30 underline-offset-4 transition-[text-decoration-color] duration-150 ease-out hover:decoration-ink"
             >
               Taste Audit
             </a>

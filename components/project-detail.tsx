@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { HomeRow } from "@/components/home-row";
 import type { Project } from "@/data/types";
@@ -6,9 +6,9 @@ import type { Project } from "@/data/types";
 type ProjectDetailProps = {
   project: Project;
   // The homepage card's cover, when the project has one
-  cover?: string;
+  cover?: StaticImageData;
   nextProject: Project;
-  nextCover: string;
+  nextCover?: StaticImageData;
 };
 
 // Clean edge-to-edge 16:10 picture
@@ -107,7 +107,7 @@ export function ProjectDetail({ project, cover, nextProject, nextCover }: Projec
         >
           <div className={`${FRAME} transition-colors duration-150 ease-out group-hover:bg-card-hover`}>
             <div className={PICTURE}>
-              <Image src={nextCover} alt="" fill sizes="(min-width: 640px) 460px, 100vw" className="object-cover" />
+              {nextCover && <Image src={nextCover} alt="" fill sizes="(min-width: 640px) 460px, 100vw" className="object-cover" />}
             </div>
           </div>
           <div>

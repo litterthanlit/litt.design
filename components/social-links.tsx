@@ -12,7 +12,7 @@ const MARKS: Record<string, string> = {
 
 type SocialLinksProps = Pick<SiteSettings, "socialLinks" | "contactEmail">;
 
-// Round, flat icon links, litt.md's ghost button: muted at rest, ink with a
+// Round, flat icon links, Matter UI's ghost button: muted at rest, ink with a
 // faint fill on hover. Each is 44px to tap; the row is pulled out by the air
 // around the first mark, so the marks line up with the text, and down to one
 // line of text, so they centre on the row's label. A network without a mark

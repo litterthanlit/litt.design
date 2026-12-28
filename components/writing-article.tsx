@@ -19,7 +19,7 @@ export function WritingArticle({ entry }: { entry: WritingEntry }) {
           <p
             key={i}
             // Long-form prose is the one exception to the 14px body size
-            className="text-[15px] leading-[1.8] text-[#404040]"
+            className="text-[15px] leading-[1.8] text-charcoal"
           >
             {paragraph}
           </p>

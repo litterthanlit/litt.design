@@ -12,12 +12,13 @@
 //   node scripts/covers/build.mjs wavr       one scene
 //   node scripts/covers/build.mjs --fresh    recapture the sources first
 //
-// Needs Playwright with Chromium (npx playwright install chromium). Wavr draws
-// with WebGL, which headless Chromium runs on its software renderer only when allowed.
+// Needs Playwright with Chromium (npx playwright install chromium) and Node 22.13
+// or newer. Hypher, Wavr, Vyo and Data Art draw with WebGL, which headless
+// Chromium runs on its software renderer only when allowed.
 
 import fs from "node:fs";
 import path from "node:path";
-import { createRequire } from "node:module";
+import { createRequire, stripTypeScriptTypes } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -31,60 +32,26 @@ const SHAPES = {
   landscape: { w: 800, h: 500 },
 };
 
-const LITT = "https://littmd.vercel.app/";
-const VYO = "https://vyo-nine.vercel.app";
-const VYO_POSTERS = [
-  { file: "vyo-obsidian-960.webp", light: false },
-  { file: "vyo-riso-960.webp", light: true },
-  { file: "vyo-optics-960.webp", light: false },
-];
-
-// litt.md's own wall: its components, by their wall tile's id, on raised tiles
-// over the stone page, in columns, so every component in a column shows at one
-// scale. A tile takes its share of the column's spare height as air.
-const LITT_WALL = {
-  landscape: { margin: [20, 20], columns: [["chart", "dot-plot"], ["switch", "slide-confirm", "button"]] },
-};
-const LITT_TILES = [...new Set(Object.values(LITT_WALL).flatMap((s) => s.columns.flat()))];
-
-const download = (url) => async () => {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`${res.status} fetching ${url}`);
-  return Buffer.from(await res.arrayBuffer());
-};
-
-// The screenshot is clipped to the element's whole CSS pixels, so no sliver of
-// the page shows at an edge, and grown by margin px to keep what overflows it.
-// Captures run under reduced motion unless `motion` asks for a moment `wait` ms
-// into an animation.
-const shoot = (url, { scale = 2, viewport = { width: 1440, height: 900 }, css, prepare, locate, bare = false, margin = 0, motion = false, wait = 2500 }) => async (browser) => {
-  const page = await browser.newPage({ viewport, deviceScaleFactor: scale, reducedMotion: motion ? "no-preference" : "reduce" });
+// The screenshot is clipped to the element's whole CSS pixels, so no sliver of the
+// page shows at an edge. Captures run under reduced motion.
+const shoot = (url, { scale = 2, viewport = { width: 1440, height: 900 }, css, prepare, locate, bare = false }) => async (browser) => {
+  const page = await browser.newPage({ viewport, deviceScaleFactor: scale, reducedMotion: "reduce" });
   try {
     await page.goto(url, { waitUntil: "networkidle", timeout: 60000 });
     if (css) await page.addStyleTag({ content: css });
     if (prepare) await prepare(page);
     const el = locate(page);
     await el.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(wait);
+    await page.waitForTimeout(2500);
     if (bare) await el.evaluate((node) => { for (let p = node.parentElement; p; p = p.parentElement) p.style.background = "transparent"; });
     const b = await el.boundingBox();
-    const [x, y] = [Math.ceil(b.x) - margin, Math.ceil(b.y) - margin];
-    const clip = { x, y, width: Math.floor(b.x + b.width) + margin - x, height: Math.floor(b.y + b.height) + margin - y };
+    const [x, y] = [Math.ceil(b.x), Math.ceil(b.y)];
+    const clip = { x, y, width: Math.floor(b.x + b.width) - x, height: Math.floor(b.y + b.height) - y };
     return await page.screenshot({ clip, omitBackground: bare });
   } finally {
     await page.close();
   }
 };
-
-
-async function expectClass(locator, name, act, tries = 20) {
-  for (let i = 0; i < tries; i++) {
-    await act();
-    await locator.page().waitForTimeout(250);
-    if ((await locator.getAttribute("class"))?.split(" ").includes(name)) return;
-  }
-  throw new Error(`${name} never appeared`);
-}
 
 // The litt.works gallery's Orb view lays itself out to the window, so each shape
 // gets its own capture at that shape's proportions, with the page chrome hidden
@@ -96,31 +63,43 @@ const littWorksOrb = (shape) =>
     // The chrome hides only after, since a hidden button takes no clicks.
     prepare: async (p) => {
       const orb = p.locator("button.gallery-view-btn", { hasText: "Orb" });
-      await expectClass(orb, "is-active", () => orb.click());
-      await p.addStyleTag({ content: ".canvas-logo,.gallery-view-toggle,.canvas-header-label,.canvas-hint{visibility:hidden!important}" });
+      for (let i = 0; i < 20 && (await orb.getAttribute("aria-pressed")) !== "true"; i++) {
+        await orb.click();
+        await p.waitForTimeout(250);
+      }
+      await p.addStyleTag({ content: ".canvas-header,.canvas-hint,.tool-button{visibility:hidden!important}" });
     },
     locate: (p) => p.locator("body"),
   });
 
-// Wavr's editor draws a look on a canvas the size of the window, less its 420px
-// panel and 84px of bars, so this window gives a 16:10 canvas at more than the
-// cover's 2x size. Under reduced motion the editor opens paused, which keeps
-// the frame still and the slow-frame notice off the canvas.
-const wavrLook = (look) =>
-  shoot("https://wavr-v1.vercel.app/editor", {
-    scale: 1,
-    viewport: { width: 2600, height: 1446 },
-    prepare: async (p) => {
-      await p.locator("button", { hasText: "Skip" }).click();
-      await p.locator(`button[aria-label="${look}"]`).click();
-    },
-    locate: (p) => p.locator("canvas").first(),
-  });
+// A live cover's first frame, drawn by the scene the homepage runs (lib/<name>.ts).
+// The page gets each module from here with its types taken off, and its pictures.
+const liveScene = (name) => async (browser) => {
+  const { w, h } = SHAPES.landscape;
+  const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 2 });
+  try {
+    await page.route("http://covers.local/**", (route) => {
+      const { pathname } = new URL(route.request().url());
+      if (pathname.endsWith(".webp")) return route.fulfill({ contentType: "image/webp", body: fs.readFileSync(path.join(ROOT, pathname)) });
+      return pathname === "/"
+        ? route.fulfill({ contentType: "text/html", body: `<style>body{margin:0}canvas{display:block;width:100vw;height:100vh}</style><canvas width="${w * 2}" height="${h * 2}"></canvas>` })
+        : route.fulfill({ contentType: "text/javascript", body: stripTypeScriptTypes(fs.readFileSync(path.join(ROOT, `${pathname}.ts`), "utf8")) });
+    });
+    await page.goto("http://covers.local/");
+    await page.evaluate(async (scene) => {
+      const { createScene, START_SECONDS } = await import(scene);
+      const gl = document.querySelector("canvas").getContext("webgl2", { alpha: false, antialias: false, preserveDrawingBuffer: true });
+      const draw = createScene(gl);
+      while (!draw(START_SECONDS)) await new Promise(requestAnimationFrame);
+    }, `/lib/${name}`);
+    return await page.screenshot();
+  } finally {
+    await page.close();
+  }
+};
 
 const SOURCES = {
   ...Object.fromEntries(Object.keys(SHAPES).map((shape) => [`litt-works-${shape}.png`, littWorksOrb(shape)])),
-  // The handoff bridge mid-stream: 3s after it scrolls in, the streak runs end to end and both cards glow
-  "hypher-bridge.png": shoot("https://www.hypher.app/", { scale: 3, motion: true, wait: 3000, margin: 48, locate: (p) => p.locator("#handoff .ws-figure") }),
   // The taste rows, set into one dark panel of their own so the gaps read as the panel
   "studio-taste.png": shoot("https://studio-os.io/", {
     scale: 3,
@@ -128,20 +107,18 @@ const SOURCES = {
     css: "html,body{background:transparent!important}article.group div.absolute.inset-0{display:none!important}article.group div.max-w-\\[240px\\]{background:#0b0b10!important;padding:12px!important;max-width:264px!important;border-radius:8px!important}",
     locate: (p) => p.locator("article.group").nth(1).locator("div.max-w-\\[240px\\]"),
   }),
-  "wavr-horizon-glow.png": wavrLook("Horizon Glow"),
-  ...Object.fromEntries(VYO_POSTERS.map(({ file }) => [file, download(`${VYO}/assets/img/${file}`)])),
-  // A component as its wall tile draws it, without most of the tile's air. A tile mounts its component once it scrolls into view.
-  ...Object.fromEntries(
-    LITT_TILES.map((id) => [
-      `litt-${id}.png`,
-      shoot(LITT, {
-        scale: 3,
-        margin: 12,
-        prepare: (p) => p.locator(`[data-tile="${id}"]`).scrollIntoViewIfNeeded(),
-        locate: (p) => p.locator(`[data-tile="${id}"] > div:first-child > div > *`).first(),
-      }),
-    ]),
-  ),
+  "hypher-handoff.png": liveScene("hypher-handoff"),
+  "wavr-clouds.png": liveScene("wavr-clouds"),
+  "varna-galaxy.png": liveScene("varna-galaxy"),
+  "vyo-sheets.png": liveScene("vyo-sheets"),
+  // Matter UI's row of seven worlds, each stretched into a stripe the height of the cover
+  "matter-worlds.png": shoot("https://matterui.dev/", {
+    viewport: { width: 1120, height: 700 },
+    css: `ul:has([data-compare-world]){position:fixed!important;inset:0!important;z-index:9999!important;margin:0!important;padding:0!important;gap:0!important;grid-auto-columns:160px!important;overflow:hidden!important}
+      [data-compare-world]{display:grid!important;align-content:center!important;padding:0 18px!important;border-radius:0!important;outline:0!important;box-shadow:none!important}
+      [data-compare-world]::after{border-radius:0!important}`,
+    locate: (p) => p.locator("ul:has([data-compare-world])"),
+  }),
 };
 
 const cached = (name) => pathToFileURL(path.join(CACHE, name)).href;
@@ -158,28 +135,34 @@ function objectHtml(o) {
 
 const fullBleed = (src) => ({ src, x: 50, y: 50, w: 100, h: 100, fit: "cover" });
 
-// Every scene has a flat ground and, for each shape, the objects on it.
-// A scene with `html` draws itself.
+// Every scene has a flat ground and, for each shape, the objects on it
 const SCENES = {
-  // The Claude Code to Codex CLI bridge on its own dark stage
-  hypher: {
-    ground: "#0b0c0e",
-    shapes: {
-      landscape: [{ src: "hypher-bridge.png", x: 50, y: 50, w: 86 }],
-    },
-  },
   "studio-os": {
     ground: "#f2f5f9",
     shapes: {
       landscape: [{ src: "studio-taste.png", x: 50, y: 50, w: 57 }],
     },
   },
-  vyo: { html: vyo, sources: VYO_POSTERS.map((p) => p.file) },
-  "litt-md": { html: littWall, sources: LITT_TILES.map((id) => `litt-${id}.png`) },
-  // One look, edge to edge: the horizon of light Wavr draws on its canvas
+  "matter-ui": {
+    ground: "#f1f1f1",
+    shapes: { landscape: [fullBleed("matter-worlds.png")] },
+  },
+  // One scene each, edge to edge. The homepage animates them.
+  hypher: {
+    ground: "#070707",
+    shapes: { landscape: [fullBleed("hypher-handoff.png")] },
+  },
   wavr: {
-    ground: "#05060c",
-    shapes: { landscape: [fullBleed("wavr-horizon-glow.png")] },
+    ground: "#050609",
+    shapes: { landscape: [fullBleed("wavr-clouds.png")] },
+  },
+  "data-art": {
+    ground: "#030308",
+    shapes: { landscape: [fullBleed("varna-galaxy.png")] },
+  },
+  vyo: {
+    ground: "#f3f3f1",
+    shapes: { landscape: [fullBleed("vyo-sheets.png")] },
   },
   "litt-works": {
     ground: "#f4f2ee",
@@ -187,26 +170,7 @@ const SCENES = {
   },
 };
 
-// Three optical prints of Vyo's own codebase (obsidian, riso, optics) laid flat
-// on the site's warm paper ground, with a hairline around the light sheet.
-function vyo() {
-  const sheets = VYO_POSTERS.map(({ file, light }) => {
-    const edge = light ? "box-shadow:0 0 0 1px rgba(10,10,10,0.08);" : "";
-    return `<div style="flex:1;min-width:0"><img src="${cached(file)}" style="display:block;width:100%;height:auto;${edge}"></div>`;
-  });
-  return `<div class="ground" style="background:#f3f3f1;display:flex;align-items:center;justify-content:center;gap:18px;padding:0 28px;box-sizing:border-box">${sheets.join("")}</div>`;
-}
-
-function littWall(shape) {
-  const { margin: [mx, my], columns } = LITT_WALL[shape];
-  const tile = (id) =>
-    `<div style="flex:1 1 auto;display:grid;place-items:center;padding:12px;background:#f7f5f3;border:1px solid #e8e4e1;border-radius:8px"><img src="${cached(`litt-${id}.png`)}" style="display:block;width:100%"></div>`;
-  const column = (ids) => `<div data-fits style="flex:1;display:flex;flex-direction:column;gap:12px">${ids.map(tile).join("")}</div>`;
-  return `<div class="ground" style="background:#fcfbfa;display:flex;gap:12px;padding:${my}px ${mx}px">${columns.map(column).join("")}</div>`;
-}
-
 function sceneHtml(s, shape) {
-  if (s.html) return s.html(shape);
   return `<div class="ground" style="background:${s.ground}"></div>${s.shapes[shape].map(objectHtml).join("")}`;
 }
 
@@ -223,9 +187,9 @@ const fresh = args.includes("--fresh");
 const only = args.filter((a) => !a.startsWith("--"));
 const slugs = only.length ? only : Object.keys(SCENES);
 for (const slug of slugs) if (!SCENES[slug]) throw new Error(`No scene named ${slug}. Scenes: ${Object.keys(SCENES).join(", ")}`);
-// Capture only what the chosen scenes draw. A scene with `html` lists its sources, or falls back to all.
+// Capture only what the chosen scenes draw
 const wanted = new Set(
-  slugs.flatMap((slug) => SCENES[slug].sources ?? (SCENES[slug].html ? Object.keys(SOURCES) : Object.values(SCENES[slug].shapes).flat().map((o) => o.src))),
+  slugs.flatMap((slug) => Object.values(SCENES[slug].shapes).flat().map((o) => o.src)),
 );
 
 fs.mkdirSync(CACHE, { recursive: true });
@@ -247,9 +211,6 @@ try {
       fs.writeFileSync(html, page(sceneHtml(SCENES[slug], shape), size));
       await tab.goto(pathToFileURL(html).href, { waitUntil: "load" });
       await tab.evaluate(() => Promise.all([...document.images].map((i) => i.decode().catch(() => {}))));
-      // A column marked data-fits holds whole tiles, so one that overflows would cut its last
-      const over = await tab.evaluate(() => [...document.querySelectorAll("[data-fits]")].some((e) => e.scrollHeight > e.clientHeight + 1));
-      if (over) throw new Error(`${slug}-${shape}: a column overflows the stage; give it fewer tiles`);
       await tab.locator(".stage").screenshot({ path: path.join(OUT, `${slug}-${shape}.jpg`), type: "jpeg", quality: 86 });
       console.log(`wrote public/previews/covers/${slug}-${shape}.jpg`);
     }
