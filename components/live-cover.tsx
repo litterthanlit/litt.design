@@ -6,6 +6,7 @@ import type { LiveScene, Pointer } from "@/lib/live-scene";
 // The projects whose picture moves, by slug. Each scene is its own download, fetched
 // when its card first comes on screen.
 const SCENES: Record<string, () => Promise<LiveScene>> = {
+  hypher: () => import("@/lib/hypher-handoff"),
   wavr: () => import("@/lib/wavr-clouds"),
   vyo: () => import("@/lib/vyo-sheets"),
   "data-art": () => import("@/lib/varna-galaxy"),
