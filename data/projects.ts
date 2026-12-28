@@ -445,4 +445,54 @@ export const projects: Project[] = [
       { label: "Ways to keep one", value: "4" },
     ],
   },
+  {
+    slug: "data-art",
+    title: "Data Art",
+    category: "Data Visualization",
+    description:
+      "Sculptures made from real public data, each one running live in the browser. Every piece takes a single dataset, from earthquakes to eleven years of coastal weather, and gives it a body you can orbit.",
+    oneLineOutcome: "Interactive sculptures made from real data.",
+    client: "Personal Project",
+    year: "2026",
+    services: ["Art Direction", "Data Visualization", "WebGL Development"],
+    stack: ["Three.js", "WebGL 2", "GLSL", "Web Audio", "Vite"],
+    accent: "#4FB0A2",
+    coverMedia: {
+      background: "linear-gradient(135deg, #030308 0%, #2a63f5 50%, #ffb347 100%)",
+    },
+    externalUrl: "https://data-art.dev/",
+    screens: [
+      { label: "Fault Memory", description: "42,000 earthquakes hung in the dark, without a globe", src: "/previews/data-art/fault-memory.jpg" },
+      { label: "Resonant Archive", description: "7,500 public-domain scores woven into threads you can hear", src: "/previews/data-art/resonant-archive.jpg" },
+      { label: "Latent Archive", description: "20,000 museum artworks broken into 320,000 points of pigment", src: "/previews/data-art/latent-archive.jpg" },
+      { label: "Varna Weather Galaxy", description: "Eleven years over the Black Sea, wound hour by hour into one thread", src: "/previews/data-art/varna-weather-galaxy.jpg" },
+    ],
+    heroFrames: [
+      { id: "data-art-1", background: "linear-gradient(180deg, #030308, #2a63f5)", focus: 0.3 },
+      { id: "data-art-2", background: "linear-gradient(180deg, #2a63f5, #4fb0a2)", focus: 0.5 },
+      { id: "data-art-3", background: "linear-gradient(180deg, #ffb347, #030308)", focus: 0.7 },
+    ],
+    storyBlocks: [
+      {
+        label: "Challenge",
+        heading: "Charts answer, they rarely move you",
+        body: "Public archives hold centuries of music, painting and weather. A chart can sum them up, but it can't show how large they are or what it feels like to stand inside one.",
+      },
+      {
+        label: "Approach",
+        heading: "One dataset, one body",
+        body: "The data decides the shape. In Varna Weather Galaxy a turn is a year and a coil is a day, so winter always falls on one side and warm days swing wide.",
+      },
+      {
+        label: "Execution",
+        heading: "Every record, drawn on the graphics card",
+        body: "Each hour, earthquake and patch of paint is its own grain of light, moved by the shader instead of the page. The pieces share one camera, one way of choosing a view and one quiet mode, so learning one teaches the rest.",
+      },
+      {
+        label: "Result",
+        heading: "Four pieces on one site",
+        body: "Hover to recall a single day, score, painting or earthquake. Click to hold it, drag to orbit. Two of the pieces can also be redrawn in ink on white paper.",
+      },
+    ],
+  },
 ];

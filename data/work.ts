@@ -2,6 +2,7 @@ import type { StaticImageData } from "next/image";
 import { projects } from "@/data/projects";
 // Made by scripts/covers/build.mjs. Imported, not linked by path, so a new picture
 // gets a new URL and no cache can go on showing the old one.
+import dataArt from "@/public/previews/covers/data-art-landscape.jpg";
 import hypher from "@/public/previews/covers/hypher-landscape.jpg";
 import littMd from "@/public/previews/covers/litt-md-landscape.jpg";
 import littWorks from "@/public/previews/covers/litt-works-landscape.jpg";
@@ -23,6 +24,7 @@ export const workList: WorkItem[] = [
   { type: "project", slug: "vyo", cover: vyo },
   { type: "project", slug: "studio-os", cover: studioOs },
   { type: "project", slug: "litt-md", cover: littMd },
+  { type: "project", slug: "data-art", cover: dataArt },
   { type: "art", href: "/art", cover: littWorks },
 ];
 

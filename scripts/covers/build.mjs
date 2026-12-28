@@ -13,7 +13,7 @@
 //   node scripts/covers/build.mjs --fresh    recapture the sources first
 //
 // Needs Playwright with Chromium (npx playwright install chromium) and Node 22.13
-// or newer. Wavr draws with WebGL, which headless Chromium runs on its software
+// or newer. Wavr and Data Art draw with WebGL, which headless Chromium runs on its software
 // renderer only when allowed.
 
 import fs from "node:fs";
@@ -140,6 +140,7 @@ const SOURCES = {
     locate: (p) => p.locator("article.group").nth(1).locator("div.max-w-\\[240px\\]"),
   }),
   "wavr-clouds.png": liveScene("wavr-clouds"),
+  "varna-galaxy.png": liveScene("varna-galaxy"),
   ...Object.fromEntries(VYO_POSTERS.map(({ file }) => [file, download(`${VYO}/assets/img/${file}`)])),
   // A component as its wall tile draws it, without most of the tile's air. A tile mounts its component once it scrolls into view.
   ...Object.fromEntries(
@@ -187,10 +188,14 @@ const SCENES = {
   },
   vyo: { html: vyo, sources: VYO_POSTERS.map((p) => p.file) },
   "litt-md": { html: littWall, sources: LITT_TILES.map((id) => `litt-${id}.png`) },
-  // One scene, edge to edge. The homepage animates it.
+  // One scene each, edge to edge. The homepage animates them.
   wavr: {
     ground: "#050609",
     shapes: { landscape: [fullBleed("wavr-clouds.png")] },
+  },
+  "data-art": {
+    ground: "#030308",
+    shapes: { landscape: [fullBleed("varna-galaxy.png")] },
   },
   "litt-works": {
     ground: "#f4f2ee",

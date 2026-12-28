@@ -7,6 +7,7 @@ import type { LiveScene, Pointer } from "@/lib/live-scene";
 // when its card first comes on screen.
 const SCENES: Record<string, () => Promise<LiveScene>> = {
   wavr: () => import("@/lib/wavr-clouds"),
+  "data-art": () => import("@/lib/varna-galaxy"),
 };
 
 const FRAME_MS = 1000 / 30;
