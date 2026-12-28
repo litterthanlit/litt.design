@@ -103,21 +103,25 @@ const littWorksOrb = (shape) =>
     locate: (p) => p.locator("body"),
   });
 
-// Wavr's light, drawn by the same code as the homepage's live version, at the
-// moment that version starts from
-const wavrLight = async (browser) => {
-  const page = await browser.newPage({ viewport: { width: SHAPES.landscape.w, height: SHAPES.landscape.h }, deviceScaleFactor: 2 });
+// A live cover's first frame, drawn by the scene the homepage runs (lib/<name>.ts).
+// The page gets each module from here with its types taken off.
+const liveScene = (name) => async (browser) => {
+  const { w, h } = SHAPES.landscape;
+  const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 2 });
   try {
-    await page.setContent(`<style>body{margin:0}canvas{display:block;width:100vw;height:100vh}</style><canvas width="${SHAPES.landscape.w * 2}" height="${SHAPES.landscape.h * 2}"></canvas>`);
-    const light = stripTypeScriptTypes(fs.readFileSync(path.join(ROOT, "lib/wavr-light.ts"), "utf8"));
-    await page.addScriptTag({
-      type: "module",
-      content: `${light}
-        const draw = createWavrLight(document.querySelector("canvas").getContext("webgl2", { antialias: false, preserveDrawingBuffer: true }));
-        const wait = () => draw(START_SECONDS) ? (window.drawn = true) : requestAnimationFrame(wait);
-        wait();`,
+    await page.route("http://covers.local/**", (route) => {
+      const { pathname } = new URL(route.request().url());
+      return pathname === "/"
+        ? route.fulfill({ contentType: "text/html", body: `<style>body{margin:0}canvas{display:block;width:100vw;height:100vh}</style><canvas width="${w * 2}" height="${h * 2}"></canvas>` })
+        : route.fulfill({ contentType: "text/javascript", body: stripTypeScriptTypes(fs.readFileSync(path.join(ROOT, `${pathname}.ts`), "utf8")) });
     });
-    await page.waitForFunction(() => window.drawn);
+    await page.goto("http://covers.local/");
+    await page.evaluate(async (scene) => {
+      const { createScene, START_SECONDS } = await import(scene);
+      const gl = document.querySelector("canvas").getContext("webgl2", { alpha: false, antialias: false, preserveDrawingBuffer: true });
+      const draw = createScene(gl);
+      while (!draw(START_SECONDS)) await new Promise(requestAnimationFrame);
+    }, `/lib/${name}`);
     return await page.screenshot();
   } finally {
     await page.close();
@@ -135,7 +139,7 @@ const SOURCES = {
     css: "html,body{background:transparent!important}article.group div.absolute.inset-0{display:none!important}article.group div.max-w-\\[240px\\]{background:#0b0b10!important;padding:12px!important;max-width:264px!important;border-radius:8px!important}",
     locate: (p) => p.locator("article.group").nth(1).locator("div.max-w-\\[240px\\]"),
   }),
-  "wavr-light.png": wavrLight,
+  "wavr-clouds.png": liveScene("wavr-clouds"),
   ...Object.fromEntries(VYO_POSTERS.map(({ file }) => [file, download(`${VYO}/assets/img/${file}`)])),
   // A component as its wall tile draws it, without most of the tile's air. A tile mounts its component once it scrolls into view.
   ...Object.fromEntries(
@@ -183,10 +187,10 @@ const SCENES = {
   },
   vyo: { html: vyo, sources: VYO_POSTERS.map((p) => p.file) },
   "litt-md": { html: littWall, sources: LITT_TILES.map((id) => `litt-${id}.png`) },
-  // One look, edge to edge. The homepage animates it.
+  // One scene, edge to edge. The homepage animates it.
   wavr: {
-    ground: "#050308",
-    shapes: { landscape: [fullBleed("wavr-light.png")] },
+    ground: "#050609",
+    shapes: { landscape: [fullBleed("wavr-clouds.png")] },
   },
   "litt-works": {
     ground: "#f4f2ee",

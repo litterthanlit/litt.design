@@ -1,42 +1,66 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { createWavrLight, START_SECONDS, type LightPointer } from "@/lib/wavr-light";
+import type { LiveScene, Pointer } from "@/lib/live-scene";
+
+// The projects whose picture moves, by slug. Each scene is its own download, fetched
+// when its card first comes on screen.
+const SCENES: Record<string, () => Promise<LiveScene>> = {
+  wavr: () => import("@/lib/wavr-clouds"),
+};
 
 const FRAME_MS = 1000 / 30;
 // How long the device can go without a moment to spare before it gets less to draw
 const STRAIN_SECONDS = 0.5;
 
-// Wavr's light, live, over its still cover. The cover shows until the first frame
-// is drawn, and stays for anyone who prefers less motion or whose device can't
-// keep up.
-export function WavrVisual() {
+// A project's picture, live, over its still cover, or nothing for a project whose
+// picture doesn't move
+export function LiveCover({ project }: { project: string }) {
+  const load = SCENES[project];
+  return load ? <LiveCanvas load={load} /> : null;
+}
+
+// The cover shows until the first frame is drawn, and stays for anyone who prefers
+// less motion or whose device can't keep up.
+function LiveCanvas({ load }: { load: () => Promise<LiveScene> }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [live, setLive] = useState(false);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const gl = canvas.getContext("webgl2", {
-      alpha: false,
-      antialias: false,
-      depth: false,
-      powerPreference: "low-power",
-      // Without a graphics card this would slow the page down
-      failIfMajorPerformanceCaveat: true,
-    });
-    if (!gl) return;
 
-    const draw = createWavrLight(gl);
-    const light: LightPointer = { x: 0.5, y: 0.5, velocityX: 0, velocityY: 0, presence: 0 };
-    // Where the mouse is over the picture, or null when it's away
-    let mouse: { x: number; y: number } | null = null;
-    let seconds = START_SECONDS;
+    let draw: ReturnType<LiveScene["createScene"]> | null = null;
+    let loading = false;
+    let stopped = false;
+    let seconds = 0;
+    let maxDensity = 1;
     let last = 0;
     let frame = 0;
     let drawn = false;
-    let maxDensity = 2;
     let strain = 0;
+    const pointer: Pointer = { x: 0.5, y: 0.5, presence: 0 };
+    // Where the mouse is over the picture, or null when it's away
+    let mouse: { x: number; y: number } | null = null;
+
+    async function start() {
+      loading = true;
+      const gl = canvas!.getContext("webgl2", {
+        alpha: false,
+        antialias: false,
+        depth: false,
+        powerPreference: "low-power",
+        // Without a graphics card this would slow the page down
+        failIfMajorPerformanceCaveat: true,
+      });
+      if (!gl) return stop();
+      const scene = await load();
+      if (stopped) return;
+      draw = scene.createScene(gl);
+      seconds = scene.START_SECONDS;
+      maxDensity = scene.DENSITY;
+      resizing.observe(canvas!);
+    }
 
     function resize() {
       const density = Math.min(window.devicePixelRatio || 1, maxDensity);
@@ -46,21 +70,18 @@ export function WavrVisual() {
     }
 
     function render() {
-      if (!draw(seconds, light) || drawn) return;
+      if (!draw?.(seconds, pointer) || drawn) return;
       drawn = true;
       setLive(true);
     }
 
     function follow(elapsed: number) {
-      if (mouse && light.presence < 0.15) Object.assign(light, mouse);
-      const { x, y } = mouse ?? light;
-      const pull = 1 - Math.exp(-elapsed * 20);
-      const [dx, dy] = [(x - light.x) * pull, (y - light.y) * pull];
-      light.x += dx;
-      light.y += dy;
-      light.velocityX = (dx / elapsed) * (canvas!.width / canvas!.height);
-      light.velocityY = dy / elapsed;
-      light.presence += ((mouse ? 1 : 0) - light.presence) * (1 - Math.exp(-elapsed * 8));
+      if (mouse && pointer.presence < 0.05) Object.assign(pointer, mouse);
+      const { x, y } = mouse ?? pointer;
+      const pull = 1 - Math.exp(-elapsed * 6);
+      pointer.x += (x - pointer.x) * pull;
+      pointer.y += (y - pointer.y) * pull;
+      pointer.presence += ((mouse ? 1 : 0) - pointer.presence) * (1 - Math.exp(-elapsed * 4));
     }
 
     function tick(now: number) {
@@ -90,13 +111,14 @@ export function WavrVisual() {
     }
 
     const resizing = new ResizeObserver(resize);
-    resizing.observe(canvas);
 
     // Only animate while the picture is on screen. On a busy page several changes
     // can arrive at once, and the last one is current.
     const watching = new IntersectionObserver((changes) => {
       cancelAnimationFrame(frame);
-      if (changes[changes.length - 1].isIntersecting) frame = requestAnimationFrame(tick);
+      if (!changes[changes.length - 1].isIntersecting) return;
+      if (!loading) start().catch(stop);
+      frame = requestAnimationFrame(tick);
     });
     watching.observe(canvas);
 
@@ -117,6 +139,7 @@ export function WavrVisual() {
 
     // Back to the cover, for good
     function stop() {
+      stopped = true;
       cancelAnimationFrame(frame);
       watching.disconnect();
       resizing.disconnect();
@@ -124,7 +147,7 @@ export function WavrVisual() {
       setLive(false);
     }
     return stop;
-  }, []);
+  }, [load]);
 
   return (
     <canvas

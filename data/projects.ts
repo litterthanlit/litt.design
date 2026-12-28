@@ -393,9 +393,9 @@ export const projects: Project[] = [
     title: "Wavr",
     category: "Creative Tool",
     description:
-      "An interactive animated gradient editor. Create moving mesh gradients and visual effects through a visual editor, then export as CSS, PNG, or video. Raw WebGL shaders, no abstraction layer.",
+      "A browser editor for light that moves. Open one of fifteen pieces, shape its color and motion, set how it answers your hand, then keep it as a picture, a video or an embed.",
     oneLineOutcome:
-      "A visual gradient editor that turns shader code into exportable motion graphics.",
+      "Light that moves, made in your browser.",
     client: "Personal Project",
     year: "2026",
     services: ["Product Design", "WebGL Development", "Shader Programming"],
@@ -407,8 +407,8 @@ export const projects: Project[] = [
     },
     externalUrl: "https://wavr-v1.vercel.app/",
     screens: [
-      { label: "Landing", description: "Homepage with gradient types and feature overview", src: "/previews/wavr/home.png" },
-      { label: "Editor", description: "Visual gradient editor with parameter controls", src: "/previews/wavr.jpg" },
+      { label: "Landing", description: "One piece running over the whole page", src: "/previews/wavr/landing.jpg" },
+      { label: "Editor", description: "The collection under the picture, open on the clouds of Resonance", src: "/previews/wavr/editor.jpg" },
     ],
     heroFrames: [
       { id: "wavr-1", background: "linear-gradient(180deg, #E17055, #fab1a0)", focus: 0.3 },
@@ -425,24 +425,24 @@ export const projects: Project[] = [
       },
       {
         label: "Approach",
-        heading: "Visual controls over raw GLSL",
-        body: "Exposed every shader uniform through intuitive UI controls — sliders for speed, complexity, distortion. The fragment shader does the heavy lifting; the interface hides the math.",
+        heading: "Pieces, not parameters",
+        body: "The editor opens on a finished piece of light: a cloud bank, a halo, folds over still water. Each one brings only the dials that change it, so there is nothing to learn before it looks good.",
       },
       {
         label: "Execution",
-        heading: "Single-shader architecture",
-        body: "One fragment shader handles all gradient modes, noise, particles, bloom, and post-processing. No recompilation when switching modes — just uniform swaps.",
+        heading: "Light with weight",
+        body: "Every piece is its own shader and answers the pointer in its own way: clouds part, an opening shifts, a flare follows. Soft pieces are drawn with fewer pixels and frames are paced to the screen, so a slow graphics card can keep up.",
       },
       {
         label: "Result",
-        heading: "Export-ready motion gradients",
-        body: "Designers create living gradients and export as CSS, PNG, or WebM video in seconds. Mouse-reactive effects make every gradient feel interactive.",
+        heading: "Ready to use as it is",
+        body: "A piece leaves as a picture at twice the size on screen, a five-second video, a link that opens it as it is now, or an embed for another page. Play mode turns the collection into a room you can look around.",
       },
     ],
     metrics: [
-      { label: "Gradient Modes", value: "5" },
-      { label: "Effects", value: "6" },
-      { label: "Export Formats", value: "3" },
+      { label: "Pieces", value: "15" },
+      { label: "Looks", value: "31" },
+      { label: "Ways to keep one", value: "4" },
     ],
   },
 ];
