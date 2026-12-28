@@ -7,18 +7,21 @@ export const projects: Project[] = [
     category: "Creative Tool",
     status: "In progress",
     description:
-      "A browser-based poster editor for messy, manual, David Carson-inspired compositions. Slice, scatter, xerox and re-roll a clean layout until it breaks in the right places — then undo your way back.",
+      "A browser-based poster editor for messy, manual, David Carson-inspired compositions. Slice, scatter, xerox and re-roll a clean layout until it breaks in the right places, then undo your way back. A coding agent can work on the same poster beside you.",
     oneLineOutcome:
       "A poster editor that teaches Carson's layouts by letting you wreck one.",
     client: "Personal Project",
     year: "2026",
     services: ["Product Design", "Front-End Development", "Typography"],
-    stack: ["React 19", "Fabric.js", "TypeScript", "Vite"],
+    stack: ["React 19", "Fabric.js", "TypeScript", "Vite", "MCP"],
     accent: "#E0364F",
     coverMedia: {
       background: "linear-gradient(135deg, #1f1f1f 0%, #3a3a3a 100%)",
     },
     externalUrl: "https://carson-navy.vercel.app/",
+    screens: [
+      { label: "Editor", description: "Poster editor with its effects, layers and type controls", src: "/previews/carson/editor.jpg" },
+    ],
     heroFrames: [
       { id: "carson-1", background: "linear-gradient(180deg, #1f1f1f, #E0364F)", focus: 0.3 },
       { id: "carson-2", background: "linear-gradient(180deg, #E0364F, #1f1f1f)", focus: 0.5 },
@@ -38,33 +41,37 @@ export const projects: Project[] = [
       {
         label: "Execution",
         heading: "A real editor under the chaos",
-        body: "Text, image, shape and fragment layers on a canvas. Slice into strips or columns, xerox and photocopy-noise treatments that keep text editable underneath, poster presets, PNG export and full undo/redo.",
+        body: "Text, image, shape and fragment layers on a canvas. A copy machine that degrades each generation, a press with its own ink and misprints, torn found paper, and letters cut into strokes that stay editable. PNG export and full undo.",
       },
       {
         label: "Result",
         heading: "Controlled accidents",
-        body: "A tribute that works as a teaching tool: seeded randomness you can walk back, so every broken layout is one you chose.",
+        body: "A tribute that works as a teaching tool: seeded randomness you can walk back, so every broken layout is one you chose. An agent connects over MCP, and every move it makes can be undone too.",
       },
     ],
   },
   {
     slug: "brand",
-    title: "Brand",
+    title: "Brand Playground",
     category: "Generative Tools",
     status: "In progress",
     description:
-      "Twenty tiny generative tools for brand assets — patterns, badges, gradients, dithers and kinetic type. Everything runs in the browser: no accounts, nothing uploaded, every result is a shareable link.",
+      "Paste a GitHub repo and get a moving brand kit drawn from its code: a logo, a palette, a typeface, motifs and six posts. Or open one of 23 small generators for patterns, gradients, dithers and kinetic type.",
     oneLineOutcome:
-      "Tiny in-browser tools for making patterns, type and textures for brands.",
+      "Paste a GitHub repo, get a moving brand kit drawn from its code.",
     client: "Personal Project",
     year: "2026",
     services: ["Product Design", "Generative Design", "Front-End Development"],
-    stack: ["React 19", "TypeScript", "Vite", "Tailwind CSS"],
+    stack: ["React 19", "TypeScript", "Vite", "Tailwind CSS", "MCP"],
     accent: "#FF4F1F",
     coverMedia: {
       background: "linear-gradient(135deg, #0a0a0a 0%, #1c2a30 100%)",
     },
     externalUrl: "https://brand-five-gules.vercel.app/",
+    screens: [
+      { label: "Brand kit", description: "The kit it draws from its own repo", src: "/previews/brand/kit.jpg" },
+      { label: "Homepage", description: "Landing page with the repo field and the generators", src: "/previews/brand/home.jpg" },
+    ],
     heroFrames: [
       { id: "brand-1", background: "linear-gradient(180deg, #F3F2EE, #FF4F1F)", focus: 0.3 },
       { id: "brand-2", background: "linear-gradient(180deg, #FF4F1F, #F3F2EE)", focus: 0.5 },
@@ -78,18 +85,18 @@ export const projects: Project[] = [
       },
       {
         label: "Approach",
-        heading: "One file, one tool",
-        body: "Each generator is a single definition with its own parameters: halftones, mesh gradients, flow fields, bar type, long exposure, photograms. Randomize with per-parameter locks, then step back through history.",
+        heading: "Read the repo, then draw",
+        body: "The wording of a repo picks the subject, and the subject picks the palette, typeface and motifs. A colour from the repo's own CSS wins. No AI model is involved, so the same repo always gives the same kit.",
       },
       {
         label: "Execution",
         heading: "Exports that match the preview",
-        body: "A shared type layer and finish layer (grain, dust, vignette), five formats from 1:1 to 3:1, and export to SVG, PNG at up to 4×, or seamless WebM loops — with fonts embedded so nothing shifts.",
+        body: "Kits export as PNG, SVG and MP4, and the generators as SVG, PNG and WebM loops. Fonts are embedded so nothing shifts. Every loop closes without a jump.",
       },
       {
         label: "Result",
-        heading: "20 tools, zero sign-up",
-        body: "The full state of every piece lives in its URL, so a result is shareable the moment you make it.",
+        heading: "23 tools, zero sign-up",
+        body: "Every piece lives in its link, so it can be shared the moment it's made. Claude, ChatGPT and other agents can make and edit kits over MCP.",
       },
     ],
   },
@@ -99,7 +106,7 @@ export const projects: Project[] = [
     category: "Product",
     status: "In progress",
     description:
-      "Project memory under your coding agents. Dump the project as it actually is — rants, screenshots, chat exports, “don't do X” — and Hypher compiles it into one note the next agent reads, works from, and writes back to.",
+      "Hypher carries decisions and next steps between Claude Code and Codex. Paste the project as it actually is, rants, screenshots and “don't do X” included, and it keeps one note that the next agent reads, works from and writes back to.",
     oneLineOutcome:
       "Switch coding agents without starting over.",
     client: "Personal Project",
@@ -111,6 +118,10 @@ export const projects: Project[] = [
       background: "linear-gradient(135deg, #f7f8fa 0%, #e8ecf3 100%)",
     },
     externalUrl: "https://www.hypher.app/",
+    screens: [
+      { label: "Homepage", description: "Landing page with a sample handoff between two agents", src: "/previews/hypher/home.jpg" },
+      { label: "How it works", description: "The three steps: capture, the note and writeback", src: "/previews/hypher/how-it-works.jpg" },
+    ],
     heroFrames: [
       { id: "hypher-1", background: "linear-gradient(180deg, #f7f8fa, #3B82F6)", focus: 0.3 },
       { id: "hypher-2", background: "linear-gradient(180deg, #3B82F6, #f7f8fa)", focus: 0.5 },
@@ -124,18 +135,18 @@ export const projects: Project[] = [
       },
       {
         label: "Approach",
-        heading: "Dump, one note, writeback",
-        body: "One field for messy input. Hypher turns it into a single bounded note per project — a decision ledger that lives for months and workstreams that live for days — and agents write back when they stop.",
+        heading: "Capture, the note, writeback",
+        body: "One field for messy input. Hypher keeps one bounded note per project: decisions with their reasons and who approved them, the goal, what's done and what's next. An agent writes back when it stops.",
       },
       {
         label: "Execution",
         heading: "Handoff that checks itself",
-        body: "Work is checkpointed as it happens and verified against the working tree on resume. Only hashes, file names and commit identity leave the machine; on a mismatch, it says what differs.",
+        body: "Work is checkpointed as it happens and checked against the working tree on resume. It sends the note, commit IDs and file names, and leaves file contents and diffs on your machine.",
       },
       {
         label: "Result",
         heading: "The next session starts warm",
-        body: "Pull the plug on one agent, open another, and it already knows the goal, the constraints and the next action. Nobody types a recap.",
+        body: "In recorded runs between Claude Code and Codex CLI, the next agent opened by restating the latest decision and checking the code. Hypher is in a private pilot.",
       },
     ],
   },
@@ -144,13 +155,13 @@ export const projects: Project[] = [
     title: "Studio OS",
     category: "Design Tool",
     description:
-      "A design tool that turns references into taste-driven UI. Drop moodboards, compile taste directives, and work in a canvas that respects structure. Copy HTML or publish when you're ready.",
+      "A design tool that turns references into taste, and taste into UI. Work on a canvas, or point at something in the app you're already building, try ideas from your coding agent and shape one by hand.",
     oneLineOutcome:
       "A design tool built around taste. References in, shipped UI out.",
     client: "Personal Project",
     year: "2025–2026",
     services: ["Product Strategy", "UI Design", "AI Integration"],
-    stack: ["Next.js", "TypeScript", "Tailwind", "AI Agents"],
+    stack: ["Next.js", "Convex", "TypeScript", "Tailwind CSS", "MCP"],
     accent: "#2D3436",
     coverMedia: {
       background:
@@ -181,8 +192,8 @@ export const projects: Project[] = [
       },
       {
         label: "Execution",
-        heading: "A canvas that respects structure",
-        body: "Generated UI lands on a canvas as real, editable layout — not a flat image. Adjust it in the inspector, then copy clean HTML or publish when it's ready.",
+        heading: "Design in the app you're building",
+        body: "Generated UI lands on a canvas as real, editable layout. In a running app you point at what you want to change, compare your agent's ideas, adjust one and keep it in the code. Editing in the cloud is in preview.",
       },
       {
         label: "Result",
@@ -242,26 +253,30 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "litt-md",
-    title: "litt.md",
+    slug: "matter-ui",
+    title: "Matter UI",
     category: "Design System",
     description:
-      "A design language packaged as a Claude Code plugin: the tokens, rules and taste an agent reads before it builds, a registry of tested React components it installs, and a check that scores any app against the language.",
+      "A design language and component library for React and Tailwind CSS, drawn in seven worlds. Install one part or a whole screen with a single command, and give your coding agent the rules, the tokens and a linter to keep it on style.",
     oneLineOutcome:
-      "A design language an agent can install, follow and be checked against.",
+      "One set of components in seven worlds, for people and their agents.",
     client: "Personal Project",
     year: "2026",
     services: ["Design Systems", "Agent Design", "Front-End Development"],
-    stack: ["Claude Code", "React", "Tailwind CSS", "shadcn"],
+    stack: ["React", "Tailwind CSS", "shadcn", "Claude Code"],
     accent: "#0957FD",
     coverMedia: {
       background: "linear-gradient(135deg, #f7f5f3 0%, #0957fd 100%)",
     },
-    externalUrl: "https://littmd.vercel.app/",
+    externalUrl: "https://matterui.dev/",
+    screens: [
+      { label: "Homepage", description: "Landing page with the parts and the world switcher", src: "/previews/matter-ui/home.jpg" },
+      { label: "Screens", description: "A whole page to start from, a chat with an agent beside its work", src: "/previews/matter-ui/screens.jpg" },
+    ],
     heroFrames: [
-      { id: "litt-md-1", background: "linear-gradient(180deg, #F7F5F3, #0957FD)", focus: 0.3 },
-      { id: "litt-md-2", background: "linear-gradient(180deg, #0957FD, #F7F5F3)", focus: 0.5 },
-      { id: "litt-md-3", background: "linear-gradient(180deg, #F7F5F3, #0957FD)", focus: 0.7 },
+      { id: "matter-ui-1", background: "linear-gradient(180deg, #F7F5F3, #0957FD)", focus: 0.3 },
+      { id: "matter-ui-2", background: "linear-gradient(180deg, #0957FD, #F7F5F3)", focus: 0.5 },
+      { id: "matter-ui-3", background: "linear-gradient(180deg, #F7F5F3, #0957FD)", focus: 0.7 },
     ],
     storyBlocks: [
       {
@@ -271,18 +286,18 @@ export const projects: Project[] = [
       },
       {
         label: "Approach",
-        heading: "Taste, written down as rules",
-        body: "Nine rules, one token file and a taste journal that changes only through a review. The agent loads the skill before it touches anything visual.",
+        heading: "Every part has a world view",
+        body: "Press, Depth, Device, Plain, Rack, Heat and Matte. Each world has its own idea of what a button, a slider or a switch is made of. An app picks one and stays in it.",
       },
       {
         label: "Execution",
-        heading: "Components it can't get wrong",
-        body: "A shadcn registry of tested components, a gallery that shows each one live, and lints that fail on a stray hex value or an off-scale radius.",
+        heading: "Install the part, or the taste",
+        body: "Components, blocks and whole screens come from a shadcn registry. The design language comes as a skill an agent reads before it builds, with a linter for what it gets wrong.",
       },
       {
         label: "Result",
-        heading: "One voice across every project",
-        body: "New work starts on the language instead of drifting from it, and any app gets a score out of 100 with every fix listed.",
+        heading: "From litt.md to Matter UI",
+        body: "It began as litt.md, one style written down for an agent. It's now a public library with its own site, and the same rules hold all seven worlds together.",
       },
     ],
   },

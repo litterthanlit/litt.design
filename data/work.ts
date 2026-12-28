@@ -4,8 +4,8 @@ import { projects } from "@/data/projects";
 // gets a new URL and no cache can go on showing the old one.
 import dataArt from "@/public/previews/covers/data-art-landscape.jpg";
 import hypher from "@/public/previews/covers/hypher-landscape.jpg";
-import littMd from "@/public/previews/covers/litt-md-landscape.jpg";
 import littWorks from "@/public/previews/covers/litt-works-landscape.jpg";
+import matterUi from "@/public/previews/covers/matter-ui-landscape.jpg";
 import studioOs from "@/public/previews/covers/studio-os-landscape.jpg";
 import vyo from "@/public/previews/covers/vyo-landscape.jpg";
 import wavr from "@/public/previews/covers/wavr-landscape.jpg";
@@ -23,7 +23,7 @@ export const workList: WorkItem[] = [
   { type: "project", slug: "wavr", cover: wavr },
   { type: "project", slug: "vyo", cover: vyo },
   { type: "project", slug: "studio-os", cover: studioOs },
-  { type: "project", slug: "litt-md", cover: littMd },
+  { type: "project", slug: "matter-ui", cover: matterUi },
   { type: "project", slug: "data-art", cover: dataArt },
   { type: "art", href: "/art", cover: littWorks },
 ];
