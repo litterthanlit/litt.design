@@ -197,18 +197,22 @@ export const projects: Project[] = [
     category: "Agent Skill",
     status: "In progress",
     description:
-      "A Cursor skill that reads a codebase and explains the app in plain English, on posters a non-engineer can read: how the app works, the project story, and an exploded view of its real parts. A built-in checker holds every poster to Swiss grid rules before it ships.",
+      "A skill for Cursor, Claude Code and Codex. Your agent reads the repo, follows one action through the code and draws it as a poster anyone can read. The newest posters move: cutouts fly apart and reform, and thin lines draw the object face by face.",
     oneLineOutcome:
       "Turns a codebase into posters that explain the app to anyone.",
     client: "Personal Project",
     year: "2026",
     services: ["Product Design", "Agent Design", "Information Design"],
-    stack: ["Cursor Skills", "React", "Playwright", "esbuild"],
+    stack: ["Agent Skills", "Node.js", "Canvas", "SVG", "Playwright"],
     accent: "#FF6A13",
     coverMedia: {
       background: "linear-gradient(135deg, #ff6a13 0%, #0a0a0a 100%)",
     },
     externalUrl: "https://vyo-nine.vercel.app/",
+    screens: [
+      { label: "One drawing, five prints", description: "Express routing in Optics, Obsidian, Alabaster, Riso and Contour", src: "/previews/vyo/five-prints.jpg" },
+      { label: "Site", description: "Animated Collage beside still prints", src: "/previews/vyo/site.jpg" },
+    ],
     heroFrames: [
       { id: "vyo-1", background: "linear-gradient(180deg, #0A0A0A, #FF6A13)", focus: 0.3 },
       { id: "vyo-2", background: "linear-gradient(180deg, #FF6A13, #0A0A0A)", focus: 0.5 },
@@ -223,12 +227,12 @@ export const projects: Project[] = [
       {
         label: "Approach",
         heading: "A poster, not a document",
-        body: "The skill scans the repository and lays out what it finds on a real 12-column grid: journeys, screens, what runs under the hood, and an exploded view drawn from the code itself.",
+        body: "The agent picks one thing the code does and draws an object that explains it. Hypher is a folded note flying to the next agent. Git is two links meeting at a red joint. Redis is a key that wears away.",
       },
       {
         label: "Execution",
         heading: "Rules a machine can check",
-        body: "Two styles, Swiss and a Farrow-inspired Block. A checker renders each poster in Chromium and fails it on an off-grid line, a fifth type size or low contrast. Exports are PNG, PDF and editable SVG.",
+        body: "One drawing prints in several styles without being redrawn. Every sheet is measured in Chromium, and it fails if the art runs into the type, the copy is cut or code jargon slips in. It exports as PNG, PDF and standalone HTML, and as GIF and MP4 when it moves.",
       },
       {
         label: "Result",

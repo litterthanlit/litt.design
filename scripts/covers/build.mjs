@@ -13,7 +13,7 @@
 //   node scripts/covers/build.mjs --fresh    recapture the sources first
 //
 // Needs Playwright with Chromium (npx playwright install chromium) and Node 22.13
-// or newer. Wavr and Data Art draw with WebGL, which headless Chromium runs on its software
+// or newer. Wavr, Vyo and Data Art draw with WebGL, which headless Chromium runs on its software
 // renderer only when allowed.
 
 import fs from "node:fs";
@@ -33,12 +33,6 @@ const SHAPES = {
 };
 
 const LITT = "https://littmd.vercel.app/";
-const VYO = "https://vyo-nine.vercel.app";
-const VYO_POSTERS = [
-  { file: "vyo-obsidian-960.webp", light: false },
-  { file: "vyo-riso-960.webp", light: true },
-  { file: "vyo-optics-960.webp", light: false },
-];
 
 // litt.md's own wall: its components, by their wall tile's id, on raised tiles
 // over the stone page, in columns, so every component in a column shows at one
@@ -47,12 +41,6 @@ const LITT_WALL = {
   landscape: { margin: [20, 20], columns: [["chart", "dot-plot"], ["switch", "slide-confirm", "button"]] },
 };
 const LITT_TILES = [...new Set(Object.values(LITT_WALL).flatMap((s) => s.columns.flat()))];
-
-const download = (url) => async () => {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`${res.status} fetching ${url}`);
-  return Buffer.from(await res.arrayBuffer());
-};
 
 // The screenshot is clipped to the element's whole CSS pixels, so no sliver of
 // the page shows at an edge, and grown by margin px to keep what overflows it.
@@ -104,13 +92,14 @@ const littWorksOrb = (shape) =>
   });
 
 // A live cover's first frame, drawn by the scene the homepage runs (lib/<name>.ts).
-// The page gets each module from here with its types taken off.
+// The page gets each module from here with its types taken off, and its pictures.
 const liveScene = (name) => async (browser) => {
   const { w, h } = SHAPES.landscape;
   const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 2 });
   try {
     await page.route("http://covers.local/**", (route) => {
       const { pathname } = new URL(route.request().url());
+      if (pathname.endsWith(".webp")) return route.fulfill({ contentType: "image/webp", body: fs.readFileSync(path.join(ROOT, pathname)) });
       return pathname === "/"
         ? route.fulfill({ contentType: "text/html", body: `<style>body{margin:0}canvas{display:block;width:100vw;height:100vh}</style><canvas width="${w * 2}" height="${h * 2}"></canvas>` })
         : route.fulfill({ contentType: "text/javascript", body: stripTypeScriptTypes(fs.readFileSync(path.join(ROOT, `${pathname}.ts`), "utf8")) });
@@ -141,7 +130,7 @@ const SOURCES = {
   }),
   "wavr-clouds.png": liveScene("wavr-clouds"),
   "varna-galaxy.png": liveScene("varna-galaxy"),
-  ...Object.fromEntries(VYO_POSTERS.map(({ file }) => [file, download(`${VYO}/assets/img/${file}`)])),
+  "vyo-sheets.png": liveScene("vyo-sheets"),
   // A component as its wall tile draws it, without most of the tile's air. A tile mounts its component once it scrolls into view.
   ...Object.fromEntries(
     LITT_TILES.map((id) => [
@@ -186,7 +175,6 @@ const SCENES = {
       landscape: [{ src: "studio-taste.png", x: 50, y: 50, w: 57 }],
     },
   },
-  vyo: { html: vyo, sources: VYO_POSTERS.map((p) => p.file) },
   "litt-md": { html: littWall, sources: LITT_TILES.map((id) => `litt-${id}.png`) },
   // One scene each, edge to edge. The homepage animates them.
   wavr: {
@@ -197,21 +185,15 @@ const SCENES = {
     ground: "#030308",
     shapes: { landscape: [fullBleed("varna-galaxy.png")] },
   },
+  vyo: {
+    ground: "#f3f3f1",
+    shapes: { landscape: [fullBleed("vyo-sheets.png")] },
+  },
   "litt-works": {
     ground: "#f4f2ee",
     shapes: Object.fromEntries(Object.keys(SHAPES).map((shape) => [shape, [fullBleed(`litt-works-${shape}.png`)]])),
   },
 };
-
-// Three optical prints of Vyo's own codebase (obsidian, riso, optics) laid flat
-// on the site's warm paper ground, with a hairline around the light sheet.
-function vyo() {
-  const sheets = VYO_POSTERS.map(({ file, light }) => {
-    const edge = light ? "box-shadow:0 0 0 1px rgba(10,10,10,0.08);" : "";
-    return `<div style="flex:1;min-width:0"><img src="${cached(file)}" style="display:block;width:100%;height:auto;${edge}"></div>`;
-  });
-  return `<div class="ground" style="background:#f3f3f1;display:flex;align-items:center;justify-content:center;gap:18px;padding:0 28px;box-sizing:border-box">${sheets.join("")}</div>`;
-}
 
 function littWall(shape) {
   const { margin: [mx, my], columns } = LITT_WALL[shape];
